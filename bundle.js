@@ -1,25 +1,25 @@
-"use strict";const worlds=[{"title":"Absolutismus","time":"Frankreich · um 1700","lead":"Wie mächtig kann ein einzelner Mensch sein?","badge":"Macht entschlüsselt","credit":"Hyacinthe Rigaud · Ludwig XIV. im Krönungsornat, 1701 · Louvre, Paris","pass":"Ludwig XIV. gab enorme Summen für prächtige Feste, Geschenke und das Leben am Hof aus. Warum konnte es für ihn politisch sinnvoll sein, so viel Geld auszugeben?","steps":[{"title":"Eine ungewöhnliche Einladung","body":"Versailles, um 1700. Du stammst aus einer Adelsfamilie. Morgen darfst du zusehen, wie Ludwig XIV. aufsteht und sich anzieht. Deine Familie ist begeistert. Was macht diese Einladung so besonders?","kind":"story","source":"Die Einladung ist erfunden. Das Schloss Versailles rekonstruiert den geregelten Tagesablauf und die Zugangsrechte beim morgendlichen Lever.","questions":[{"title":"Warum ist deine Familie so aufgeregt?","options":["Du wirst für die Teilnahme bezahlt.","Die Nähe zum König kann dir Einfluss verschaffen.","Du darfst künftig bei allen politischen Entscheidungen mitbestimmen."],"correct":1,"why":"Das Aufstehen, auf Französisch Lever, war ein Ritual. Nur ausgewählte Menschen durften zu bestimmten Zeitpunkten eintreten. Schon der Zugang zeigte anderen deinen Rang."}]},{"title":"Der Sonnenkönig","body":"Mit vier Jahren wurde Ludwig XIV. König. Erst 1661 übernahm er persönlich die Leitung der Regierung. Er berief sich auf das Gottesgnadentum. Seiner Überzeugung nach hatte Gott ihm die Herrschaft übertragen.\nLudwig wählte die Sonne als Symbol. Wie die Planeten um die Sonne sollte sich Frankreichs politisches Leben um ihn drehen. Er ernannte Minister, ließ Steuern erheben und entschied über Kriege. Eine gewählte Volksvertretung wie heute kontrollierte ihn nicht.\nAbsolutismus bezeichnet den Anspruch, die entscheidende Staatsgewalt beim Monarchen zu vereinen. Ein Monarch ist etwa ein König oder eine Königin.","kind":"story","source":"Herrschaftszeichen und Berichte vom Hof zeigen Ludwigs Anspruch. Für die tatsächliche Regierung sind auch Verwaltungsakten und Finanzen wichtig.","questions":[{"title":"Ludwig ordnet eine neue Steuer an. Woran könnte die Umsetzung scheitern?","options":["Ohne Beamte und örtliche Unterstützung wird die Steuer kaum eingezogen.","Jeder Bürger konnte königliche Anordnungen durch seine Stimme aufheben.","Nur die Kirche durfte Geld einziehen."],"correct":0,"why":"Auch Ludwig brauchte Geld, Beamte und die Hilfe einflussreicher Menschen. Regionale Rechte und Traditionen setzten ihm Grenzen."}],"link":["Absolutismus im jungen Politik-Lexikon","319787/absolutismus"]},{"title":"Entschlüssle das Königsbild","body":"Wähle einen Begriff und tippe dann auf die passende Stelle im Bild. Unterscheide anschließend zwischen dem, was du siehst, und einer möglichen Deutung.","kind":"picture","source":"Rigauds Porträt von 1701 gehört zur Sammlung des Louvre in Paris. Eine weitere Fassung befindet sich in Versailles. Um Symbole zu deuten, vergleichen Forschende Bilder mit anderen Porträts und schriftlichen Zeugnissen.","questions":[{"title":"Was lässt sich mit dem Gemälde am besten belegen?","options":["Ludwig konnte Entscheidungen ohne Widerstand durchsetzen.","Ludwig wollte ein bestimmtes Bild seiner Herrschaft vermitteln.","Die Bevölkerung sah ihren König als überlegen an."],"correct":1,"why":"Ein Auftragsbild zeigt eine beabsichtigte Wirkung. Für die Durchsetzung von Gesetzen oder die Sicht der Bevölkerung brauchen wir weitere Quellen."}],"pairs":[["Krone","Königliche Würde und Thronanspruch"],["Zepter","Befugnis zu regieren"],["Königsmantel","Reichtum und gesellschaftlicher Rang"],["Körperhaltung","Selbstbewusstsein und Überlegenheit"],["Säule","Stärke und Beständigkeit"]]},{"title":"Dein Leben in Versailles","body":"Frankreich, 1690. Du erbst ein Landgut. Ein versiegelter Brief trifft ein. Wie viel deiner Freiheit würdest du für Einfluss eintauschen?","kind":"court","source":"Figuren, Briefe und Punkte sind erfunden. Laut Schloss Versailles konnten regelmäßige Anwesenheit und die Einhaltung der Hofregeln zu Geldzahlungen, Geschenken und Unterkünften führen.","questions":[{"title":"Wechsle die Perspektive. Welche zwei Vorteile hatte Ludwig davon?","options":["Adlige konkurrierten um seine Aufmerksamkeit.","Adlige übernahmen automatisch die Regierung.","Die Aussicht auf Vorteile machte viele vom König abhängig.","Alle Anwesenden verloren ihre Besitzrechte."],"correct":[0,2],"why":"Ludwig konnte begehrte Vorteile verteilen. Dadurch lohnte es sich für Adlige, um seine Gunst zu werben."}]},{"title":"Was bleibt?","body":"Prüfe deine Ideen. Nach jedem Versuch erfährst du, wie die Antwort mit deiner Zeitreise zusammenhängt.","kind":"quiz","source":"Die Fragen greifen die Materialien der vorherigen Stationen auf.","questions":[{"title":"Worauf stützte Ludwig seinen Herrschaftsanspruch?","options":["Wahl durch den Adel","Gottes Wille","Auftrag eines Parlaments"],"correct":1,"why":"Diese Vorstellung heißt Gottesgnadentum."},{"title":"Welche politische Funktion hatte Versailles?","options":["Den Adel an den König binden","Dem Adel die Regierung übertragen","Gemeinsame Gesetze aller Stände ermöglichen"],"correct":0,"why":"Der Hof machte den Zugang zum König begehrenswert."},{"title":"Warum ein Herrscherbild kritisch untersuchen?","options":["Der Maler kannte den König nie.","Es ist keine historische Quelle.","Es sollte eine bestimmte Wirkung erzielen."],"correct":2,"why":"Bild und Absicht gehören zusammen."},{"title":"Wo lagen die Grenzen von Ludwigs Macht?","options":["Er regierte nur in Versailles.","Er war auf Geld und Mitarbeit angewiesen.","Alle Beschlüsse brauchten eine Volksabstimmung."],"correct":1,"why":"Anspruch und Umsetzung sind zwei verschiedene Dinge."},{"title":"Was bewirkte eine jährliche Zahlung an einen Adligen?","options":["Der Empfänger wollte die Unterstützung behalten.","Der König konnte auf Steuern verzichten.","Der Empfänger verlor seinen Rang."],"correct":0,"why":"Eine wiederkehrende Zahlung konnte Abhängigkeit schaffen."}]}]},{"title":"Aufklärung","time":"Europa · 17. und 18. Jahrhundert","lead":"Darfst du alles hinterfragen?","badge":"Selbst gedacht","credit":"Immanuel Kant · historisches Porträt","pass":"Warum könnte ein absolutistischer König Angst davor haben, dass seine Untertanen selbstständig denken und öffentlich über seine Entscheidungen diskutieren?","steps":[{"title":"Wem glaubst du?","body":"Ein Video verspricht bessere Noten durch Musik beim Lernen. Wie überzeugend findest du die Behauptung?","kind":"fact","source":"Alle Beiträge und Untersuchungen in dieser Übung sind erfunden. Sie dienen dazu, Belege und Interessen zu unterscheiden.","questions":[{"title":"Welche zwei Informationen wären für dein Urteil besonders hilfreich?","options":["Wie viele Likes das Video hat","Ob vergleichbare Gruppen die gleiche Aufgabe lösten","Wer die Untersuchung finanziert hat","Wie teuer die Kopfhörer waren"],"correct":[1,2],"why":"Methode und mögliche Interessen helfen bei der Bewertung. Ein einzelner Bericht beweist keine allgemeine Wirkung. Du darfst dein Urteil offenlassen."}]},{"title":"Was darf man bezweifeln?","body":"In Europa galten je nach Ort unterschiedliche Regeln. Mancherorts wurden Bücher vor dem Druck kontrolliert, Menschen wegen ihrer Religion verfolgt oder Ämter nach Herkunft vergeben.","kind":"story","source":"Schriften über Religion, Herrschaft und die Freiheit zu veröffentlichen zeigen, worüber Aufklärer stritten. Sie waren sich keineswegs in allen Fragen einig.","questions":[{"title":"Eine Schrift kritisiert den König. Welche Reaktion ermöglicht eine öffentliche Prüfung ihrer Argumente?","options":["Nur Beamte lesen und beurteilen den Text.","Die Schrift darf erscheinen und andere dürfen öffentlich widersprechen.","Kritik ist erlaubt, solange sie die Mehrheit teilt."],"correct":1,"why":"Viele Denkerinnen und Denker der Aufklärung wollten Überzeugungen mit dem eigenen Verstand prüfen. Öffentlicher Widerspruch konnte die Stellung von Herrschern und Kirchen infrage stellen."}],"link":["Mehr über die Aufklärung","319867/aufklaerung"]},{"title":"Kant entschlüsseln","body":"Immanuel Kant schrieb 1784 in „Beantwortung der Frage: Was ist Aufklärung?“\n„Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit.“\nOrdne die Begriffe ihren Bedeutungen zu.","kind":"match","source":"Auszüge aus Kants Aufsatz in der Berlinischen Monatsschrift von 1784. Die Deutungen sind in heutiger Sprache formuliert.","questions":[{"title":"Wer folgt Kants Aufforderung „Habe Muth dich deines eigenen Verstandes zu bedienen!“? Wähle zwei.","options":["Meine Eltern kennen sich aus, also übernehme ich ihre Meinung ungeprüft.","Nach dem Vergleich der Argumente ändere ich meine Meinung.","Ich ändere meine Meinung grundsätzlich nie.","Ich brauche für mein Urteil noch weitere Belege."],"correct":[1,3],"why":"Selbst denken kann bedeuten, gute Argumente anderer anzunehmen oder ein Urteil aufzuschieben."}],"pairs":[["Ausgang","Einen bisherigen Zustand verlassen"],["Unmündigkeit","Nur unter Anleitung anderer urteilen können"],["Selbst verschuldet","Hier fehlt der Mut, den eigenen Verstand zu nutzen"],["Verstand","Fähigkeit, Zusammenhänge selbst zu erkennen"]]},{"title":"Gründe deinen Inselstaat","body":"Eine Gemeinschaft auf einer Insel entwirft ihre Regeln. Triff vier Entscheidungen. Anschließend erfährst du, wie sich deine Regeln in drei Konflikten auswirken.","kind":"island","source":"Das Inselmodell ist erfunden. Die Kommentare fassen Ideen aus Montesquieus „Vom Geist der Gesetze“ (1748), Voltaires Abhandlung über Toleranz (1763) und Kants Aufsatz (1784) zusammen. Keiner der drei entwarf genau diesen Staat.","questions":[]},{"title":"Was bleibt?","body":"Prüfe deine Ideen. Nach jedem Versuch erfährst du, wie die Antwort mit deiner Zeitreise zusammenhängt.","kind":"quiz","source":"Die Fragen greifen die Materialien der vorherigen Stationen auf.","questions":[{"title":"Woran erkennst du selbstständiges Denken?","options":["An Widerspruch gegen jede Regel","Am Prüfen von Gründen","Am Festhalten an der ersten Meinung"],"correct":1,"why":"Das Ergebnis darf sich ändern."},{"title":"Wer soll über einen Rechtsstreit urteilen?","options":["Judikative · Gerichte","Legislative · Gesetzgebung","Exekutive · ausführende Gewalt"],"correct":0,"why":"Gerichte sollen unabhängig urteilen."},{"title":"Ein Minister entscheidet selbst über eine Klage gegen ihn. Was fehlt?","options":["Mehrheitsbeschluss","Öffentliche Abstimmung","Unabhängige Kontrolle"],"correct":2,"why":"Macht muss kontrollierbar sein."},{"title":"Was passt zu religiöser Toleranz?","options":["Minderheiten dürfen ihren Glauben ebenfalls ausüben.","Alle übernehmen die Mehrheitsreligion.","Nur Anhänger einer Religion dürfen widersprechen."],"correct":0,"why":"Voltaire wandte sich gegen religiöse Verfolgung."},{"title":"Warum war öffentliche Kritik für Kant wichtig?","options":["Damit alle am Ende zustimmen","Damit andere Gründe prüfen und widersprechen können","Damit Fachwissen überflüssig wird"],"correct":1,"why":"Öffentlicher Austausch ermöglicht Aufklärung."}]}]},{"title":"Französische Revolution","time":"Frankreich · ab 1789","lead":"Was passiert, wenn ein Volk genug hat?","badge":"Rechte verglichen","credit":"Jean-Pierre Houël · Sturm auf die Bastille, 1789","pass":"War die Französische Revolution für alle Menschen ein Fortschritt? Begründe dein Urteil anhand von zwei unterschiedlichen Personengruppen.","steps":[{"title":"Welches Leben bekommst du?","body":"Frankreich, Frühjahr 1789. Das Los bestimmt, aus welcher Perspektive du die Ereignisse beobachtest.","kind":"role","source":"Die Jugendlichen sind erfunden. Die Rollen zeigen verschiedene Interessen, ihre Verteilung entspricht nicht den Bevölkerungsanteilen.","questions":[]},{"title":"Wer gehört wohin?","body":"Geistliche bildeten den ersten Stand, Adlige den zweiten. Alle anderen gehörten zum dritten Stand. Adel und Kirche besaßen besondere Rechte, etwa bei der Besteuerung. Ordne die Personen zu. Mehrere können zum selben Stand gehören.","kind":"match","source":"Die Dreiteilung findet sich etwa in der Einberufung der Generalstände. Innerhalb jedes Standes gab es große Unterschiede.","questions":[{"title":"Warum gehört der reiche Kaufmann zum dritten Stand, der arme Dorfpfarrer aber zum ersten?","options":["Das Einkommen bestimmte den Stand.","Die geistliche Stellung des Pfarrers gab den Ausschlag.","Der Wohnort bestimmte den Stand."],"correct":1,"why":"Reichtum und Stand waren verschiedene Dinge. Der dritte Stand umfasste den größten Teil der Bevölkerung."}],"pairs":[["Reicher Kaufmann","Dritter Stand"],["Armer Dorfpfarrer","Erster Stand"],["Herzog","Zweiter Stand"],["Adlige Grundbesitzerin","Zweiter Stand"],["Bäuerin","Dritter Stand"],["Handwerker","Dritter Stand"],["Bischof","Erster Stand"],["Rechtsanwalt","Dritter Stand"]]},{"title":"Wer entscheidet über Frankreich?","body":"Der Staat ist verschuldet, Kriege waren teuer. Schlechte Ernten verteuern Brot. Am 5. Mai 1789 beruft Ludwig XVI. Vertreter aller drei Stände ein. Für diese Aufgabe spielst du einen Abgeordneten des dritten Standes.","kind":"vote","source":"Die Generalstände gerieten über das Abstimmungsverfahren in Streit. Die zwölf Stimmen dienen als Rechenbeispiel. Die tatsächliche Entwicklung steht in der Zeitleiste.","questions":[{"title":"Warum wollten viele Abgeordnete des dritten Standes nach Köpfen abstimmen?","options":["Dann zählte ihre hohe Abgeordnetenzahl.","Dann entfielen Gegenstimmen des Adels.","Dann durfte die ganze Bevölkerung abstimmen."],"correct":0,"why":"Stimmen einzelner Verbündeter konnten nun eine Mehrheit ergeben. Ein Sieg war damit nicht garantiert."}]},{"title":"Gleichheit für alle?","body":"Artikel 1 der Erklärung der Menschen- und Bürgerrechte, 1789, Auszug in deutscher Übersetzung\n„Die Menschen werden frei und gleich an Rechten geboren und bleiben es.“\nWas geschah, wenn Menschen sich auf dieses Versprechen beriefen?","kind":"rights","source":"Vergleiche die ersten Artikel der Erklärungen von 1789 und 1791, hier aus dem Französischen übersetzt. Die französische Nationalversammlung dokumentiert auch den Weg zum Frauenwahlrecht.","questions":[{"title":"Warum wählte de Gouges eine so ähnliche Formulierung?","options":["Sie wollte politische Rechte an Besitz knüpfen.","Sie wollte zeigen, dass der Anspruch auf Gleichheit auch für Frauen gelten musste.","Sie wollte erklären, dass Frauen bereits gleichberechtigt waren."],"correct":1,"why":"Sie griff den Gleichheitsanspruch auf, um auf seinen Widerspruch zur politischen Wirklichkeit hinzuweisen."},{"title":"Wie lange dauerte es ab 1791 bis zum Frauenwahlrecht in Frankreich?","options":["Etwa 5 Jahre","Etwa 30 Jahre","Etwa 80 Jahre","Etwa 150 Jahre"],"correct":3,"why":"Ihre Forderung setzte sich damals nicht durch. Frauen erhielten 1944 das Wahlrecht und wählten 1945 erstmals bei Kommunalwahlen. De Gouges hatte die revolutionäre Regierung kritisiert und wurde 1793 hingerichtet."}]},{"title":"Was bleibt?","body":"Prüfe deine Ideen. Nach jedem Versuch erfährst du, wie die Antwort mit deiner Zeitreise zusammenhängt.","kind":"quiz","source":"Die Fragen greifen die Materialien der vorherigen Stationen auf.","questions":[{"title":"Was verschärfte die Krise 1789?","options":["Niedrige Brotpreise","Staatsschulden und teures Brot","Gleiche Steuerlast für alle"],"correct":1,"why":"Finanzkrise und Hunger trafen zusammen."},{"title":"Was war neu am Anspruch der Nationalversammlung?","options":["Sie wollte die Nation vertreten.","Sie vertrat allein die Kirche.","Sie sprach nur für den Hof."],"correct":0,"why":"Die Nation sollte Grundlage der politischen Macht sein."},{"title":"Welches Ereignis geschah zuerst?","options":["Ausrufung der Republik","Hinrichtung des Königs","Erklärung der Menschenrechte"],"correct":2,"why":"Die Erklärung stammt aus 1789, die Republik folgte 1792, die Hinrichtung 1793."},{"title":"Was zeigte de Gouges 1791?","options":["Die Revolution war beendet.","Gleiche Rechte waren politisch nicht für alle verwirklicht.","Frauen hatten bereits das Wahlrecht."],"correct":1,"why":"Sie forderte gleiche Rechte."},{"title":"Welche Aussage trifft auf Saint-Domingue zu?","options":["Versklavte Menschen erkämpften selbst Freiheit.","Die Erklärung beendete 1789 die Versklavung sofort.","Die Kolonie blieb nach 1804 französisch."],"correct":0,"why":"Der Aufstand begann 1791. 1804 entstand das unabhängige Haiti."}]}]},{"title":"Industrialisierung","time":"Europa · 18. und 19. Jahrhundert","lead":"Wie wäre dein Leben vor 180 Jahren gewesen?","badge":"Wandel untersucht","credit":"Adolph von Menzel · Das Eisenwalzwerk, 1872–1875","pass":"Die Industrialisierung ermöglichte es, mehr Waren in kürzerer Zeit herzustellen. Warum bedeutete das trotzdem nicht automatisch ein besseres Leben für alle Menschen? Erkläre dies anhand eines Beispiels.","steps":[{"title":"Dein Wecker klingelt","body":"Preußen, 1840. Du bist 13. Um fünf Uhr weckt dich deine Mutter für die Textilfabrik. Der Lohn deiner Eltern reicht kaum für Miete und Brot.","kind":"day","source":"Das preußische Regulativ vom 9. März 1839 begrenzte die regelmäßige Fabrikarbeit unter 16 Jahren. Der Tagesablauf ist ein erfundenes Beispiel. Die Vorschrift zeigt keine durchschnittliche Arbeitszeit.","questions":[{"title":"Wie lange durftest du unter bestimmten Voraussetzungen täglich in einer Fabrik arbeiten?","options":["4 Stunden","6 Stunden","8 Stunden","10 Stunden"],"correct":3,"why":"Zehn Stunden waren bereits eine gesetzliche Obergrenze zum Schutz der Jugendlichen. Auch Alter und Schulbesuch spielten eine Rolle."}]},{"title":"Deine Textilwerkstatt","body":"Ab der zweiten Hälfte des 18. Jahrhunderts veränderten Spinnmaschinen und mechanische Webstühle in Großbritannien die Textilherstellung. Dampfmaschinen lieferten Antrieb, später auch für Eisenbahnen. In den deutschen Staaten wuchs die Industrie im 19. Jahrhundert. Viele Menschen zogen auf Arbeitssuche in Städte.\nHandarbeit und Fabriken bestanden lange nebeneinander. Was geschieht, wenn beide um dieselben Käufer konkurrieren?","kind":"factory","source":"Die Zahlen sind ein erfundenes Modell mit festen Gesamtkosten je Durchgang. Menzels Titelbild zeigt ein Eisenwalzwerk, keine Textilfabrik. Historische Berichte beschreiben den Wandel der Arbeit.","questions":[{"title":"Warum hilft eine große Produktionsmenge nur unter bestimmten Bedingungen?","options":["Es müssen sich genügend Käufer finden.","Maschinen senken immer die Gesamtkosten.","Handarbeit verschwindet automatisch."],"correct":0,"why":"Bei zu wenig Nachfrage bleiben Waren liegen. Wer keine Maschine finanzieren kann, gerät bei sinkenden Preisen unter Druck."}]},{"title":"Schafft ihr es durch den Monat?","body":"Ihr seid fünf Personen. Nach Miete und den geplanten Grundausgaben fehlen euch zehn Münzen. Entscheidet gemeinsam über vier schwierige Situationen. Die Balken zeigen mögliche Folgen. Es gibt keine perfekte Lösung.","kind":"family","source":"Das Deutsche Historische Museum beschreibt niedrige Löhne, Wohnungsnot und die Mitarbeit von Kindern. Familie, Beträge und Folgen sind erfunden. Die Punkte sind keine historischen Messwerte.","questions":[]},{"title":"Was bleibt?","body":"Prüfe deine Ideen. Nach jedem Versuch erfährst du, wie die Antwort mit deiner Zeitreise zusammenhängt.","kind":"quiz","source":"Die Fragen greifen die Materialien der vorherigen Stationen auf.","questions":[{"title":"Wo setzte die Industrialisierung zuerst ein?","options":["Großbritannien","Frankreich","Preußen"],"correct":0,"why":"Die britische Textilindustrie war ein früher Schwerpunkt."},{"title":"Weshalb arbeiteten Kinder mit?","options":["Die Schule verlangte es.","Viele Familien brauchten ihren Lohn.","Nur Kinder konnten Maschinen bedienen."],"correct":1,"why":"Der Spielraum vieler Familien war eng."},{"title":"Was beschreibt die soziale Frage?","options":["Die Wahl der Energiequelle","Den Bau von Bahnlinien","Den Umgang mit Armut und schlechten Arbeitsbedingungen"],"correct":2,"why":"Es ging um gesellschaftliche Antworten auf soziale Not."},{"title":"Der Stückpreis sinkt. Wer kann unmittelbar profitieren?","options":["Käufer, die jetzt weniger zahlen","Jeder Handwerker ohne Maschine","Alle Beschäftigten durch höhere Löhne"],"correct":0,"why":"Billigere Produkte garantieren keinen höheren Lohn."},{"title":"Warum halfen gemeinsame Forderungen?","options":["Sie verhinderten automatisch Kündigungen.","Beschäftigte konnten gemeinsam mehr Druck ausüben.","Sie ersetzten jede Schutzvorschrift."],"correct":1,"why":"Gemeinsames Handeln konnte helfen, barg aber Risiken."}]}]}];
+"use strict";const worlds=[{"title":"Absolutismus","time":"Frankreich · um 1700","lead":"Wie mächtig kann ein einzelner Mensch sein?","badge":"Macht entschlüsselt","credit":"Hyacinthe Rigaud · Ludwig XIV. im Krönungsornat, 1701 · Louvre, Paris","pass":"Ludwig XIV. gab enorme Summen für prächtige Feste, Geschenke und das Leben am Hof aus. Warum konnte es für ihn politisch sinnvoll sein, so viel Geld auszugeben?","steps":[{"title":"Eine ungewöhnliche Einladung","body":"Versailles, Frankreich, um 1700.\n\nDu stammst aus einer angesehenen Adelsfamilie und erhältst eine besondere Einladung an den königlichen Hof.\n\nMorgen früh darfst du dabei sein, wenn König Ludwig XIV. aufsteht und sich anzieht.\n\nDeine Familie ist begeistert. Dein Vater erklärt dir, dass diese Einladung deine gesamte Zukunft verändern könnte.","kind":"story","source":"Die Einladung ist erfunden. Das Schloss Versailles rekonstruiert den geregelten Tagesablauf und die Zugangsrechte beim morgendlichen Lever.","questions":[{"title":"Warum ist diese Einladung so besonders?","options":["Der König kann sich nicht selbst ankleiden.","Die Nähe zum König kann dir gesellschaftliche Vorteile verschaffen.","Der König wird beim Ankleiden einen Nachfolger bestimmen.","Jeder Adlige muss einmal im Jahr dem König beim Anziehen helfen."],"correct":1,"why":"Was für uns heute merkwürdig klingt, war damals eine große Ehre. Das morgendliche Aufstehen des Königs, das sogenannte Lever, folgte einem genau festgelegten Ablauf. Nur bestimmte Personen durften daran teilnehmen. Wer dem König besonders nahekam, konnte Ansehen gewinnen und auf seine Unterstützung hoffen."}]},{"title":"Der Sonnenkönig","body":"Ludwig XIV. wurde 1638 geboren und bereits im Alter von vier Jahren König von Frankreich. Zunächst regierten andere für ihn. Ab 1661 übernahm er persönlich die Leitung der Regierung.\n\nLudwig war überzeugt, dass Gott ihm seine Herrschaft übertragen hatte. Deshalb betrachtete er sich als oberste Autorität seines Landes.\n\nEr entschied über wichtige politische Fragen, ernannte Minister, ließ Steuern erheben und führte Kriege. Eine gewählte Volksvertretung, wie wir sie heute kennen, kontrollierte ihn nicht.\n\nAls Symbol seiner Herrschaft wählte Ludwig die Sonne. So wie sich die Planeten um die Sonne bewegen, sollte sich das politische Leben Frankreichs um ihn drehen.\n\nDiese Form der Herrschaft bezeichnet man als Absolutismus.","kind":"story","source":"Herrschaftszeichen und Berichte vom Hof zeigen Ludwigs Anspruch. Für die tatsächliche Regierung sind auch Verwaltungsakten und Finanzen wichtig.","questions":[{"title":"Ludwig ordnet eine neue Steuer an. Woran könnte die Umsetzung scheitern?","options":["Ohne Beamte und örtliche Unterstützung wird die Steuer kaum eingezogen.","Jeder Bürger konnte königliche Anordnungen durch seine Stimme aufheben.","Nur die Kirche durfte Geld einziehen."],"correct":0,"why":"Auch ein absolutistischer König konnte nicht einfach jeden Wunsch durchsetzen. Er benötigte Geld, Beamte, Soldaten und die Unterstützung einflussreicher Menschen. Außerdem bestanden in Frankreich unterschiedliche regionale Rechte und Traditionen. Zwischen seinem Anspruch auf unbeschränkte Herrschaft und der Wirklichkeit gab es also Unterschiede."}],"link":["Absolutismus im jungen Politik-Lexikon","319787/absolutismus"],"terms":{"Monarchie":"Staatsform, in der ein König oder eine Königin an der Spitze steht.","Absolutismus":"Herrschaftsform, bei der ein Monarch beansprucht, die entscheidende staatliche Macht in seiner Hand zu vereinen.","Gottesgnadentum":"Vorstellung, dass die Herrschaft eines Monarchen von Gott verliehen wurde.","Adel":"Gesellschaftliche Gruppe, die besondere Rechte und häufig großen Besitz hatte."}},{"title":"Entschlüssle das Königsbild","body":"Ludwig XIV. ließ dieses Gemälde im Jahr 1701 von dem Maler Hyacinthe Rigaud anfertigen. Jedes Detail wurde sorgfältig ausgewählt.\n\nUntersuche das Gemälde und finde die folgenden fünf Merkmale. Wähle einen Begriff aus und tippe anschließend auf die entsprechende Stelle im Gemälde.","kind":"picture","source":"Das Gemälde wurde 1701 von dem französischen Hofmaler Hyacinthe Rigaud angefertigt. Es befand sich ursprünglich im Thronsaal von Versailles und gehört heute zur Sammlung des Louvre in Paris. Eine weitere Fassung ist bis heute im Schloss Versailles zu sehen. Historikerinnen und Historiker untersuchen solche Gemälde, um herauszufinden, wie Herrscher ihre Macht darstellen wollten. Dafür vergleichen sie unter anderem die verwendeten Symbole mit anderen Herrscherbildern und schriftlichen Überlieferungen.","questions":[{"title":"Ein Historiker möchte mithilfe dieses Gemäldes herausfinden, wie mächtig Ludwig XIV. tatsächlich war. Welche Aussage trifft am ehesten zu?","options":["Das Gemälde belegt, dass Ludwig XIV. seine politischen Entscheidungen ohne Widerstand durchsetzen konnte.","Das Gemälde zeigt, welches Bild Ludwig XIV. von seiner eigenen Herrschaft vermitteln wollte.","Das Gemälde zeigt, wie die französische Bevölkerung ihren König wahrgenommen hat."],"correct":1,"why":"Historische Bilder zeigen uns auch, wie Menschen gesehen werden wollten. Deshalb fragen Historikerinnen und Historiker immer, wer ein Bild in Auftrag gegeben hat, für wen es bestimmt war und welche Wirkung es erzielen sollte.","hints":["Das Gemälde zeigt einen mächtigen König. Ob er seine Entscheidungen tatsächlich durchsetzen konnte, müssten wir beispielsweise anhand von Briefen, Gesetzen und Berichten untersuchen.","","Das Bild wurde im Auftrag des Königs angefertigt. Um die Meinung der Bevölkerung kennenzulernen, benötigten wir Quellen aus deren Perspektive."]}],"pairs":[["Krone","Symbol für die königliche Würde und seinen Anspruch auf den Thron"],["Zepter","Ausdruck seiner Befugnis, über andere Menschen zu herrschen"],["Königsmantel","Demonstration von Reichtum und besonderem gesellschaftlichen Rang"],["Körperhaltung","Vermittlung von Selbstbewusstsein und Überlegenheit"],["Säule","Symbolische Darstellung von Beständigkeit und Stärke"]]},{"title":"Schaffst du es, am Hof zu bestehen?","body":"Frankreich, 1690.\n\nDeine Familie gehört seit Generationen dem französischen Adel an. Nach dem Tod deines Vaters übernimmst du den Familienbesitz.\n\nDu besitzt ein großes Landgut, verfügst über ein ordentliches Vermögen und hast bisher ein vergleichsweise unabhängiges Leben geführt.\n\nDoch eines Morgens erreicht dich ein Brief mit dem königlichen Siegel.","kind":"court","source":"Die Personen und Ereignisse dieses Spiels sind erfunden. Die gesellschaftlichen Erwartungen, das Hofzeremoniell und die königlichen Belohnungen orientieren sich an historischen Darstellungen des Lebens in Versailles.","questions":[{"title":"Bisher hast du darüber nachgedacht, welche Entscheidungen für dich als Adliger am besten sind. Versetze dich jetzt in die Lage Ludwigs XIV. Warum könnte es für dich als König sinnvoll sein, so viele Adlige nach Versailles einzuladen?","options":["Die Adligen konkurrieren untereinander um deine Aufmerksamkeit.","Die Adligen übernehmen dadurch automatisch die Regierungsgeschäfte.","Die Aussicht auf Ämter und finanzielle Vorteile macht viele Adlige von dir abhängig.","Die Adligen verlieren durch ihren Aufenthalt automatisch sämtliche Besitzrechte."],"correct":[0,2],"why":"Ludwig XIV. konnte seine Macht auch dadurch stärken, dass er anderen Menschen Vorteile gewährte. Wer regelmäßig am Hof erschien und sich an dessen Regeln hielt, konnte beispielsweise finanzielle Zuwendungen, Geschenke oder eine Unterkunft im Schloss erhalten. Dadurch wurde die Nähe zum König für viele Adlige wertvoll. Gleichzeitig konnte der König beeinflussen, wer besondere Vorteile erhielt."}]},{"title":"Was bleibt?","body":"Prüfe deine Ideen. Nach jedem Versuch erfährst du, wie die Antwort mit deiner Zeitreise zusammenhängt.","kind":"quiz","source":"Die Fragen greifen die Materialien der vorherigen Stationen auf.","questions":[{"title":"Worauf begründete Ludwig XIV. seinen Herrschaftsanspruch?","options":["Auf die Wahl durch den Adel","Auf den Willen Gottes","Auf die Zustimmung des Parlaments","Auf die Unterstützung der Bevölkerung"],"correct":1,"why":"Diese Vorstellung heißt Gottesgnadentum."},{"title":"Welche politische Funktion hatte der Hof in Versailles?","options":["Die Bindung des Adels an den König","Die Übertragung der Regierung an den Adel","Die Abschaffung gesellschaftlicher Unterschiede","Die gemeinsame Gesetzgebung aller Stände"],"correct":0,"why":"Der Hof machte den Zugang zum König begehrenswert."},{"title":"Warum müssen Historiker ein Herrscherporträt kritisch untersuchen?","options":["Weil Gemälde grundsätzlich erfunden sind.","Weil der Künstler den König nicht kennen konnte.","Weil die Darstellung eine bestimmte Wirkung erzielen sollte.","Weil Bilder keine historischen Quellen sind."],"correct":2,"why":"Bild und Absicht gehören zusammen."},{"title":"Warum konnte Ludwig XIV. trotz seines absolutistischen Herrschaftsanspruchs nicht jede Entscheidung problemlos durchsetzen?","options":["Weil Frankreich bereits eine Demokratie war.","Weil der Adel sämtliche Gesetze beschloss.","Weil er ausschließlich über Versailles herrschte.","Weil er auf Geld, Beamte und die Unterstützung anderer angewiesen war."],"correct":3,"why":"Anspruch und Umsetzung sind zwei verschiedene Dinge."},{"title":"Ein Adliger erhält vom König eine großzügige jährliche Zahlung. Weshalb könnte das die Macht des Königs stärken?","options":["Der Adlige kann sich dadurch leichter vom König lösen.","Der Adlige hat ein Interesse daran, die Unterstützung des Königs zu behalten.","Der König muss anschließend keine Steuern mehr erheben.","Der Adlige verliert dadurch seine gesellschaftlichen Vorrechte."],"correct":1,"why":"Eine wiederkehrende Zahlung konnte Abhängigkeit schaffen."}]}]},{"title":"Aufklärung","time":"Europa · 17. und 18. Jahrhundert","lead":"Darfst du alles hinterfragen?","badge":"Selbst gedacht","credit":"Immanuel Kant · historisches Porträt","pass":"Warum könnte ein absolutistischer König Angst davor haben, dass seine Untertanen beginnen, selbstständig zu denken und öffentlich über seine Entscheidungen zu diskutieren?","steps":[{"title":"Wem glaubst du?","body":"Stell dir vor, eine berühmte Person mit mehreren Millionen Followern veröffentlicht ein Video.\n\nDarin behauptet sie, dass Schülerinnen und Schüler, die beim Lernen Musik hören, durchschnittlich bessere Noten schreiben.\n\nDas Video hat bereits zwei Millionen Likes. Wie überzeugend findest du die Aussage?","kind":"fact","source":"Alle Beiträge und Untersuchungen in dieser Übung sind erfunden. Sie dienen dazu, Belege und Interessen zu unterscheiden.","questions":[{"title":"Welche zwei Informationen wären für dein Urteil besonders hilfreich?","options":["Wie viele Likes das Video hat","Ob vergleichbare Gruppen die gleiche Aufgabe lösten","Wer die Untersuchung finanziert hat","Wie teuer die Kopfhörer waren"],"correct":[1,2],"why":"Die Methode und mögliche Interessen helfen bei der Bewertung. Eine Behauptung wird weder durch Berühmtheit noch durch die Anzahl ihrer Unterstützer wahr. Sie einfach abzulehnen, ohne sie zu überprüfen, wäre ebenfalls voreilig. Genau diese Bereitschaft, selbst nachzudenken und Aussagen zu prüfen, beschäftigte vor rund 300 Jahren viele Menschen in Europa."}]},{"title":"Was darf man bezweifeln?","body":"Stell dir vor, du lebst im Europa des 18. Jahrhunderts. Welchen Aussagen würdest du widersprechen?\n\n• Der König erhält seine Macht von Gott und muss sich gegenüber seinen Untertanen nicht rechtfertigen.\n• Menschen mit einer anderen Religion sollten ihre Überzeugungen nicht öffentlich vertreten dürfen.\n• Bücher, die den Herrscher kritisieren, dürfen verboten werden.\n• Die gesellschaftliche Herkunft eines Menschen sollte darüber entscheiden, welche Ämter er übernehmen darf.\n\nIm Europa des 17. und 18. Jahrhunderts bestimmten Könige, Kirchen und gesellschaftliche Traditionen in vielen Bereichen, wie Menschen leben sollten. Die Verhältnisse unterschieden sich dabei von Ort zu Ort.\n\nDoch immer mehr Denkerinnen und Denker stellten grundlegende Fragen.\n\nWarum sollte ein König allein über Millionen Menschen bestimmen dürfen? Warum sollten Menschen wegen ihrer Religion verfolgt werden? Und weshalb sollte die Herkunft eines Menschen darüber entscheiden, welche Rechte er besitzt?\n\nDie Menschen sollten ihren eigenen Verstand benutzen, Beobachtungen überprüfen und nach nachvollziehbaren Begründungen suchen.\n\nDiese geistige Bewegung nennen wir Aufklärung. Ihre Vertreter waren sich keineswegs in allen Fragen einig. Gemeinsam war vielen von ihnen die Überzeugung, dass Menschen die Welt durch vernünftiges Denken besser verstehen und verändern könnten.","kind":"story","source":"Schriften über Religion, Herrschaft und die Freiheit zu veröffentlichen zeigen, worüber Aufklärer stritten. Sie waren sich keineswegs in allen Fragen einig.","questions":[{"title":"Eine Schrift kritisiert den König. Welche Reaktion ermöglicht eine öffentliche Prüfung ihrer Argumente?","options":["Nur Beamte lesen und beurteilen den Text.","Die Schrift darf erscheinen und andere dürfen öffentlich widersprechen.","Kritik ist erlaubt, solange sie die Mehrheit teilt."],"correct":1,"why":"Viele Denkerinnen und Denker der Aufklärung wollten Überzeugungen mit dem eigenen Verstand prüfen. Öffentlicher Widerspruch konnte die Stellung von Herrschern und Kirchen infrage stellen."}],"link":["Mehr über die Aufklärung","319867/aufklaerung"]},{"title":"Kant entschlüsseln","body":"Immanuel Kant schrieb 1784 in „Beantwortung der Frage: Was ist Aufklärung?“\n„Aufklärung ist der Ausgang des Menschen aus seiner selbst verschuldeten Unmündigkeit.“\nOrdne die Begriffe ihren Bedeutungen zu.","kind":"match","source":"Auszüge aus Kants Aufsatz in der Berlinischen Monatsschrift von 1784. Die Deutungen sind in heutiger Sprache formuliert.","questions":[{"title":"Wer handelt im Sinne Kants? „Habe Muth dich deines eigenen Verstandes zu bedienen!“","options":["Meine Eltern haben mehr Lebenserfahrung als ich. Deshalb übernehme ich ihre Meinung.","Ich habe verschiedene Meinungen gelesen und meine ursprüngliche Meinung daraufhin geändert.","Ich lasse mir von niemandem etwas sagen. Meine Meinung ändere ich grundsätzlich nicht.","Ich habe im Moment noch nicht genug Informationen, um mir eine begründete Meinung zu bilden."],"correct":[1,3],"why":"Kant kritisierte, dass Menschen es sich manchmal bequem machen und andere für sich denken lassen. Gleichzeitig forderte er die Freiheit, öffentlich über gesellschaftliche Fragen nachzudenken und zu diskutieren. Selbstständiges Denken kann auch bedeuten, sich mit einem Urteil zurückzuhalten."}],"pairs":[["Ausgang","Das Verlassen eines bisherigen Zustands"],["Unmündigkeit","Hier die Unfähigkeit, ohne Anleitung anderer selbstständig zu denken"],["Selbst verschuldet","Kant meint damit Fälle, in denen einem der Mut oder die Entschlossenheit zum eigenen Denken fehlt."],["Verstand","Die Fähigkeit, selbst nachzudenken und Zusammenhänge zu erkennen"]]},{"title":"Gründe deinen Inselstaat","body":"Eine bisher unbewohnte Insel wird besiedelt. Die Gemeinschaft muss entscheiden, nach welchen Regeln sie zusammenleben möchte.\n\nDu darfst die neue Staatsordnung mitgestalten. Triff vier Entscheidungen. Anschließend erfährst du, wie sich deine Regeln in drei Konflikten auswirken.","kind":"island","source":"Das Inselmodell ist erfunden. Die Kommentare fassen Ideen aus Montesquieus „Vom Geist der Gesetze“ (1748), Voltaires Abhandlung über Toleranz (1763) und Kants Aufsatz (1784) zusammen. Keiner der drei entwarf genau diesen Staat.","questions":[]},{"title":"Was bleibt?","body":"Prüfe deine Ideen. Nach jedem Versuch erfährst du, wie die Antwort mit deiner Zeitreise zusammenhängt.","kind":"quiz","source":"Die Fragen greifen die Materialien der vorherigen Stationen auf.","questions":[{"title":"Welche Person handelt am ehesten im Sinne der Aufklärung?","options":["Eine Person, die grundsätzlich alle gesellschaftlichen Regeln ablehnt.","Eine Person, die wissenschaftlichen Aussagen immer widerspruchslos vertraut.","Eine Person, die unterschiedliche Argumente überprüft und daraufhin ihr Urteil bildet.","Eine Person, die sich unabhängig von den Argumenten anderer ausschließlich auf ihre eigenen Erfahrungen verlässt."],"correct":2,"why":"Selbstständiges Denken kann auch dazu führen, dass du deine Meinung änderst."},{"title":"Was wollte Montesquieu verhindern?","options":["Machtmissbrauch","Bildungsmöglichkeiten","Handel","Religionsfreiheit"],"correct":0,"why":"Die Trennung der staatlichen Aufgaben sollte verhindern, dass Einzelne ihre Macht missbrauchen."},{"title":"Ein Minister entscheidet selbst über eine Klage gegen ihn. Was fehlt?","options":["Mehrheitsbeschluss","Öffentliche Abstimmung","Unabhängige Kontrolle"],"correct":2,"why":"Macht muss kontrollierbar sein."},{"title":"Was passt zu religiöser Toleranz?","options":["Minderheiten dürfen ihren Glauben ebenfalls ausüben.","Alle übernehmen die Mehrheitsreligion.","Nur Anhänger einer Religion dürfen widersprechen."],"correct":0,"why":"Voltaire wandte sich gegen religiöse Verfolgung."},{"title":"Was entspricht am ehesten der Aufklärung?","options":["Mehrheiten glauben","Autoritäten immer vertrauen","Alles ablehnen","Begründungen überprüfen"],"correct":3,"why":"Eine Behauptung wird nicht allein dadurch wahr, dass viele Menschen ihr zustimmen."}]}]},{"title":"Französische Revolution","time":"Frankreich · ab 1789","lead":"Was passiert, wenn ein Volk genug hat?","badge":"Rechte verglichen","credit":"Jean-Pierre Houël · Sturm auf die Bastille, 1789","pass":"War die Französische Revolution für alle Menschen ein Fortschritt? Begründe dein Urteil anhand von zwei unterschiedlichen Personengruppen.","steps":[{"title":"Welches Leben bekommst du?","body":"Frankreich, Frühjahr 1789. Das Los bestimmt, aus welcher Perspektive du die Ereignisse beobachtest.","kind":"role","source":"Die Jugendlichen sind erfunden. Die Rollen zeigen verschiedene Interessen, ihre Verteilung entspricht nicht den Bevölkerungsanteilen.","questions":[]},{"title":"Wer gehört wohin?","body":"Vor der Französischen Revolution war die französische Gesellschaft in drei sogenannte Stände gegliedert.\n\nZum ersten Stand gehörten die Geistlichen der Kirche. Der zweite Stand bestand aus dem Adel. Alle anderen Menschen gehörten zum dritten Stand.\n\nDarunter waren wohlhabende Kaufleute, Handwerker, Bauern und arme Stadtbewohner. Obwohl ihre Lebensbedingungen sehr unterschiedlich waren, besaßen sie nicht die besonderen Vorrechte der beiden anderen Stände.\n\nGleichzeitig hatte der französische Staat enorme Schulden. Kriege hatten viel Geld gekostet, das Steuersystem war ungerecht und schlechte Ernten ließen die Brotpreise steigen.\n\nImmer mehr Menschen stellten sich die Frage, warum sie die bestehende Ordnung weiterhin akzeptieren sollten.\n\nOrdne die Personen den drei Ständen zu. Mehrere können zum selben Stand gehören.","kind":"match","source":"Die Dreiteilung findet sich etwa in der Einberufung der Generalstände. Innerhalb jedes Standes gab es große Unterschiede.","questions":[{"title":"Warum gehört der reiche Kaufmann zum dritten Stand, der arme Dorfpfarrer aber zum ersten?","options":["Das Einkommen bestimmte den Stand.","Die geistliche Stellung des Pfarrers gab den Ausschlag.","Der Wohnort bestimmte den Stand."],"correct":1,"why":"Reichtum und Stand waren verschiedene Dinge. Der dritte Stand umfasste den größten Teil der Bevölkerung."}],"pairs":[["Reicher Kaufmann","Dritter Stand"],["Armer Dorfpfarrer","Erster Stand"],["Herzog","Zweiter Stand"],["Adlige Grundbesitzerin","Zweiter Stand"],["Bäuerin","Dritter Stand"],["Handwerker","Dritter Stand"],["Bischof","Erster Stand"],["Rechtsanwalt","Dritter Stand"]]},{"title":"Wer entscheidet über Frankreich?","body":"5. Mai 1789 – Die Generalstände treten zusammen\n\nKönig Ludwig XVI. benötigt dringend Geld. Deshalb beruft er die Vertreter der drei Stände ein. Schon bald entsteht ein Streit darüber, wie abgestimmt werden soll.\n\nFür diese Aufgabe schlüpfst du in die Rolle eines Abgeordneten des dritten Standes. Behalte dabei auch die Interessen deiner ursprünglichen Person im Blick.","kind":"vote","source":"Die Generalstände gerieten über das Abstimmungsverfahren in Streit. Die zwölf Stimmen dienen als Rechenbeispiel. Die tatsächliche Entwicklung steht in der Zeitleiste.","questions":[{"title":"Warum wollten viele Abgeordnete des dritten Standes nach Köpfen abstimmen?","options":["Dann zählte ihre hohe Abgeordnetenzahl.","Dann entfielen Gegenstimmen des Adels.","Dann durfte die ganze Bevölkerung abstimmen."],"correct":0,"why":"Stimmen einzelner Verbündeter konnten nun eine Mehrheit ergeben. Ein Sieg war damit nicht garantiert."}]},{"title":"Gleichheit für alle?","body":"Artikel 1 der Erklärung der Menschen- und Bürgerrechte, 1789, Auszug in deutscher Übersetzung\n„Die Menschen werden frei und gleich an Rechten geboren und bleiben es.“\nWas geschah, wenn Menschen sich auf dieses Versprechen beriefen?","kind":"rights","source":"Vergleiche die ersten Artikel der Erklärungen von 1789 und 1791, hier aus dem Französischen übersetzt. Die französische Nationalversammlung dokumentiert auch den Weg zum Frauenwahlrecht.","questions":[{"title":"Warum formulierte Olympe de Gouges ihren ersten Artikel so ähnlich wie die Nationalversammlung?","options":["Sie wollte die Menschenrechte wieder abschaffen.","Sie wollte zeigen, dass der Anspruch auf Gleichheit auch für Frauen gelten musste.","Sie wollte die Monarchie wiederherstellen.","Sie wollte ausschließlich Rechte für wohlhabende Frauen."],"correct":1,"why":"Obwohl die Französische Revolution Freiheit und Gleichheit versprach, blieben Frauen von der politischen Mitbestimmung weitgehend ausgeschlossen. Die Forderungen von Olympe de Gouges wurden damals nicht umgesetzt. Olympe de Gouges setzte sich weiterhin öffentlich für ihre politischen Überzeugungen ein und kritisierte zunehmend die revolutionäre Regierung. 1793 wurde sie verhaftet und hingerichtet."},{"title":"Wie lange dauerte es nach der Veröffentlichung ihrer Erklärung im Jahr 1791, bis Frauen in Frankreich das Wahlrecht erhielten?","options":["Etwa 5 Jahre","Etwa 30 Jahre","Etwa 80 Jahre","Etwa 150 Jahre"],"correct":3,"why":"Es dauerte mehr als 150 Jahre, bis Frauen in Frankreich 1944 das Wahlrecht erhielten. Im April 1945 durften sie erstmals an einer Wahl teilnehmen."}]},{"title":"Was bleibt?","body":"Prüfe deine Ideen. Nach jedem Versuch erfährst du, wie die Antwort mit deiner Zeitreise zusammenhängt.","kind":"quiz","source":"Die Fragen greifen die Materialien der vorherigen Stationen auf.","questions":[{"title":"Was war eine Ursache der Revolution?","options":["Fehlende Handelswege","Schulden und soziale Ungleichheit","Abschaffung der Steuern","Industrialisierung"],"correct":1,"why":"Finanzkrise und Hunger trafen zusammen."},{"title":"Was war neu am Anspruch der Nationalversammlung?","options":["Sie wollte die Nation vertreten.","Sie vertrat allein die Kirche.","Sie sprach nur für den Hof."],"correct":0,"why":"Die Nation sollte Grundlage der politischen Macht sein."},{"title":"Was wurde am 26. August 1789 verkündet?","options":["Menschen- und Bürgerrechte","Republik","Hinrichtung des Königs","Unabhängigkeit Haitis"],"correct":0,"why":"Die Erklärung stammt aus 1789, die Republik folgte 1792, die Hinrichtung 1793."},{"title":"Was kritisierte Olympe de Gouges?","options":["Zu viele Wahlen","Religionsfreiheit","Politische Benachteiligung von Frauen","Abschaffung des Adels"],"correct":2,"why":"Sie forderte gleiche Rechte."},{"title":"Welche Aussage trifft auf Saint-Domingue zu?","options":["Versklavte Menschen erkämpften selbst Freiheit.","Die Erklärung beendete 1789 die Versklavung sofort.","Die Kolonie blieb nach 1804 französisch."],"correct":0,"why":"Der Aufstand begann 1791. 1804 entstand das unabhängige Haiti."}]}]},{"title":"Industrialisierung","time":"Europa · 18. und 19. Jahrhundert","lead":"Wie wäre dein Leben vor 180 Jahren gewesen?","badge":"Wandel untersucht","credit":"Adolph von Menzel · Das Eisenwalzwerk, 1872–1875","pass":"Die Industrialisierung ermöglichte es, mehr Waren in kürzerer Zeit herzustellen. Warum bedeutete das trotzdem nicht automatisch ein besseres Leben für alle Menschen? Erkläre dies anhand eines Beispiels.","steps":[{"title":"Dein Wecker klingelt","body":"Es ist 1840. Du bist 13 Jahre alt und lebst mit deiner Familie in einer preußischen Industriestadt.\n\nEs ist fünf Uhr morgens. Deine Mutter weckt dich. Draußen ist es noch dunkel.\n\nHeute musst du wieder in der Textilfabrik arbeiten. Deine Eltern verdienen zu wenig, um die gesamte Familie allein zu ernähren.\n\nEigentlich würdest du gerne länger schlafen, deine Freunde treffen und zur Schule gehen.","kind":"day","source":"Das preußische Regulativ vom 9. März 1839 begrenzte die regelmäßige Fabrikarbeit unter 16 Jahren. Der Tagesablauf ist ein erfundenes Beispiel. Die Vorschrift zeigt keine durchschnittliche Arbeitszeit.","questions":[{"title":"Wie viele Stunden durfte ein 13-jähriges Kind nach den damaligen preußischen Vorschriften unter bestimmten Voraussetzungen täglich in einer Fabrik arbeiten?","options":["2 Stunden","4 Stunden","6 Stunden","10 Stunden"],"correct":3,"why":"1839 führte Preußen erste gesetzliche Einschränkungen der Fabrikarbeit von Kindern und Jugendlichen ein. Für unter 16-Jährige galt eine Höchstarbeitszeit von zehn Stunden täglich. Das war damals bereits eine Schutzmaßnahme."}]},{"title":"Deine Textilwerkstatt","body":"Stell dir vor, jedes Kleidungsstück müsste von Hand hergestellt werden. Das Garn müsste gesponnen, der Stoff gewebt und anschließend verarbeitet werden.\n\nLange Zeit fand ein großer Teil dieser Arbeit in kleinen Werkstätten oder zu Hause statt.\n\nAb der zweiten Hälfte des 18. Jahrhunderts veränderten neue Maschinen zunächst in Großbritannien die Herstellung von Waren grundlegend. Spinnmaschinen und mechanische Webstühle ermöglichten es, immer größere Mengen an Stoff herzustellen.\n\nVerbesserte Dampfmaschinen lieferten Energie für Maschinen und später auch für Eisenbahnen.\n\nGroße Fabriken entstanden. Immer mehr Menschen zogen auf der Suche nach Arbeit in die Städte. Im 19. Jahrhundert erfasste diese Entwicklung auch die deutschen Staaten.\n\nDiesen grundlegenden Wandel von Wirtschaft und Gesellschaft nennen wir Industrialisierung.\n\nBeide Produktionsformen existierten lange nebeneinander. Maschinen ersetzten die Handarbeit nicht überall gleichzeitig. Was geschieht, wenn beide um dieselben Käufer konkurrieren?","kind":"factory","source":"Die Zahlen sind ein erfundenes Modell mit festen Gesamtkosten je Durchgang. Menzels Titelbild zeigt ein Eisenwalzwerk, keine Textilfabrik. Historische Berichte beschreiben den Wandel der Arbeit.","questions":[{"title":"Warum hilft eine große Produktionsmenge nur unter bestimmten Bedingungen?","options":["Es müssen sich genügend Käufer finden.","Maschinen senken immer die Gesamtkosten.","Handarbeit verschwindet automatisch."],"correct":0,"why":"Bei zu wenig Nachfrage bleiben Waren liegen. Wer keine Maschine finanzieren kann, gerät bei sinkenden Preisen unter Druck."}]},{"title":"Schafft ihr es durch den Monat?","body":"Die Industrialisierung brachte viele Vorteile. Kleidung und andere Waren konnten in größeren Mengen hergestellt werden. Eisenbahnen verkürzten Reisezeiten und erleichterten den Transport von Gütern. Neue Arbeitsplätze entstanden.\n\nGleichzeitig lebten viele Arbeiterfamilien in kleinen, überfüllten Wohnungen. Die Arbeitstage waren lang, die Löhne niedrig und Arbeitsunfälle konnten ganze Familien in Not bringen.\n\nOft mussten mehrere Familienmitglieder arbeiten, um genügend Geld zu verdienen.\n\nDie Frage, wie diese schlechten Lebens- und Arbeitsbedingungen verbessert werden konnten, wurde als soziale Frage bezeichnet.\n\nIhr übernehmt die Verantwortung für eine fünfköpfige Arbeiterfamilie. Nach Miete und den geplanten Grundausgaben fehlen euch zehn Münzen. Entscheidet gemeinsam über vier schwierige Situationen. Die Werte zeigen mögliche Folgen. Es gibt keine perfekte Lösung.","kind":"family","source":"Das Deutsche Historische Museum beschreibt niedrige Löhne, Wohnungsnot und die Mitarbeit von Kindern. Familie, Beträge und Folgen sind erfunden. Die Punkte sind keine historischen Messwerte.","questions":[]},{"title":"Was bleibt?","body":"Prüfe deine Ideen. Nach jedem Versuch erfährst du, wie die Antwort mit deiner Zeitreise zusammenhängt.","kind":"quiz","source":"Die Fragen greifen die Materialien der vorherigen Stationen auf.","questions":[{"title":"Wo begann die Industrialisierung zuerst?","options":["Großbritannien","Frankreich","Preußen","Spanien"],"correct":0,"why":"Die britische Textilindustrie war ein früher Schwerpunkt."},{"title":"Warum arbeiteten viele Kinder in Fabriken?","options":["Schulpflicht","Abenteuerlust","Armut der Familien","Fehlende Maschinen"],"correct":2,"why":"Der Spielraum vieler Familien war eng."},{"title":"Was bezeichnet die soziale Frage?","options":["Entwicklung neuer Maschinen","Probleme der Lebens- und Arbeitsbedingungen","Einführung der Monarchie","Entstehung des Welthandels"],"correct":1,"why":"Es ging um gesellschaftliche Antworten auf soziale Not."},{"title":"Der Stückpreis sinkt. Wer kann unmittelbar profitieren?","options":["Käufer, die jetzt weniger zahlen","Jeder Handwerker ohne Maschine","Alle Beschäftigten durch höhere Löhne"],"correct":0,"why":"Billigere Produkte garantieren keinen höheren Lohn."},{"title":"Warum halfen gemeinsame Forderungen?","options":["Sie verhinderten automatisch Kündigungen.","Beschäftigte konnten gemeinsam mehr Druck ausüben.","Sie ersetzten jede Schutzvorschrift."],"correct":1,"why":"Gemeinsames Handeln konnte helfen, barg aber Risiken."}]}]}];
 const court = [
   [
     "Die Einladung",
-    "„Seine Majestät erwartet Euch im Frühjahr in Versailles.“",
+    "„Seine Majestät Ludwig XIV. würde sich über Eure Anwesenheit am königlichen Hof zu Versailles erfreuen. Eure Anwesenheit wird zum kommenden Frühjahr erwartet.“ — Fiktiver Brief. Eine solche Einladung könnte dein Leben verändern. Doch das Leben in Versailles hat seinen Preis. Wie reagierst du?",
     [
-      "Mit dem Haushalt umziehen",
-      "Du lernst einflussreiche Menschen kennen. Reise und Unterkunft sind teuer.",
+      "Ich ziehe mit meinem gesamten Haushalt nach Versailles.",
+      "Willkommen in Versailles! Überall begegnen dir prächtig gekleidete Adlige. Du besuchst Feste und lernst einflussreiche Persönlichkeiten kennen. Allerdings musst du für deine Reise, deine Unterkunft und angemessene Kleidung viel Geld ausgeben. Schon nach wenigen Tagen bemerkst du, dass sich hier beinahe alles um die Aufmerksamkeit eines einzigen Menschen dreht.",
       -20,
       25,
       -20,
     ],
     [
-      "Nur einige Wochen bleiben",
-      "Du knüpfst Kontakte, doch Stammgäste sind besser vernetzt.",
+      "Ich besuche den Hof zunächst für einige Wochen.",
+      "Ein vorsichtiger Anfang. Du lernst einige Menschen persönlich kennen und erhältst einen ersten Einblick in das Leben am Hof. Allerdings verlassen sich die einflussreichen Adligen vor allem auf diejenigen, die regelmäßig anwesend sind.",
       -10,
       10,
       -5,
     ],
     [
-      "Auf dem Land bleiben",
-      "Dein Gut bringt Geld ein. Ein Verwandter erhält das erhoffte Amt.",
+      "Ich bleibe auf meinem Landsitz.",
+      "Ein ruhiges Leben auf dem Land. Du kümmerst dich um deine Besitzungen und verbesserst deine Einnahmen. Einige Monate später erfährst du allerdings, dass ein entfernter Verwandter eine einflussreiche Stellung am Hof erhalten hat. Eigentlich hattest du selbst auf diese Gelegenheit gehofft.",
       10,
       -10,
       10,
@@ -27,66 +27,66 @@ const court = [
   ],
   [
     "Kleider machen Leute",
-    "Ein Fest steht bevor. Dein Gewand ist in Ordnung, aber aus der Mode.",
+    "In wenigen Tagen findet ein großes Fest zu Ehren des Königs statt. Ein Schneider bietet dir ein prächtiges neues Gewand an. Es entspricht der neuesten Mode am Hof, kostet allerdings ein kleines Vermögen. Dein bisheriges Gewand ist noch vollkommen in Ordnung.",
     [
-      "Das prächtigste Gewand kaufen",
-      "Du wirst einem Vertrauten des Königs vorgestellt.",
+      "Ich kaufe das teuerste Gewand.",
+      "Dein Auftreten beeindruckt mehrere Hofangehörige. Einer von ihnen stellt dich einem einflussreichen Vertrauten des Königs vor.",
       -25,
       20,
       -5,
     ],
     [
-      "Das alte Gewand umarbeiten",
-      "Du feierst mit und fällst wenig auf.",
+      "Ich lasse mein bisheriges Gewand umarbeiten.",
+      "Du kannst am Fest teilnehmen, ohne dein Vermögen zu stark zu belasten. In der prächtigen Gesellschaft fällst du allerdings kaum auf.",
       -10,
       5,
       0,
     ],
     [
-      "Das Fest auslassen",
-      "Du sparst Geld und verpasst neue Kontakte.",
+      "Ich verzichte auf den Besuch des Festes.",
+      "Du sparst Geld. Während deiner Abwesenheit werden jedoch Kontakte geknüpft, von denen du später ausgeschlossen bleibst.",
       0,
       -10,
       10,
     ],
   ],
   [
-    "Post von zu Hause",
-    "Ein Sturm hat dein Gut beschädigt. Zugleich bietet sich eine Einladung zum Lever. Was hat Vorrang?",
+    "Eine Nachricht von zu Hause",
+    "Während du über deine Zukunft nachdenkst, erreicht dich eine beunruhigende Nachricht von deinem Landsitz. Ein Unwetter hat mehrere Gebäude beschädigt. Deine Familie bittet dich, persönlich zurückzukehren und die Reparaturen zu organisieren. Ausgerechnet jetzt hast du die Möglichkeit, dem König bei seinem morgendlichen Lever besonders nahe zu kommen. Was tust du?",
     [
-      "Das Lever besuchen",
-      "Der König bemerkt dich. Die Schäden werden teurer.",
+      "Ich bleibe am Hof. Diese Gelegenheit kommt vielleicht nie wieder.",
+      "Der König nimmt deine Anwesenheit wahr. Zu Hause verzögern sich allerdings die Reparaturen und die Schäden werden teurer.",
       -15,
       25,
       -15,
     ],
     [
-      "Einen Verwalter beauftragen",
-      "Du kannst zum Hof, musst aber auf den Verwalter vertrauen.",
+      "Ich bezahle einen Verwalter, der die Reparaturen organisiert.",
+      "Du kannst deine Kontakte am Hof pflegen. Allerdings bist du darauf angewiesen, dass dein Verwalter zuverlässig arbeitet.",
       -10,
       10,
       -5,
     ],
     [
-      "Selbst reparieren lassen",
-      "Du hältst die Kosten klein. Jemand anders nimmt deinen Platz ein.",
+      "Ich kehre selbst auf meinen Landsitz zurück.",
+      "Du kannst die Schäden schnell beheben und gewinnst die Anerkennung deiner Familie. Am Hof übernimmt jemand anderes deinen Platz.",
       -5,
       -10,
       15,
     ],
   ],
   [
-    "Ein Angebot",
-    "Der König bietet eine regelmäßige Zahlung und Aussicht auf Unterkunft. Dafür sollst du meist am Hof sein.",
+    "Ein Angebot des Königs",
+    "Ein königlicher Beamter überbringt dir eine erfreuliche Nachricht. Ludwig XIV. möchte dir eine regelmäßige finanzielle Unterstützung gewähren. Außerdem erhältst du Aussicht auf eine Unterkunft im Schloss. Im Gegenzug wird erwartet, dass du künftig einen großen Teil des Jahres am Hof verbringst.",
     [
-      "Annehmen",
+      "Ich nehme das Angebot an.",
       "Deine Einnahmen steigen, deine freie Zeit schrumpft.",
       35,
       15,
       -35,
     ],
     [
-      "Höflich ablehnen",
+      "Ich lehne das Angebot höflich ab.",
       "Du bleibst frei, enttäuschst aber den König.",
       0,
       -15,
@@ -95,16 +95,16 @@ const court = [
   ],
   [
     "Nicht auf der Liste",
-    "Andere erhalten Geld vom König. Ein Bekannter rät dir, dich öfter zu zeigen.",
+    "Du erfährst, dass mehrere andere Adlige eine finanzielle Unterstützung vom König erhalten haben. Dein Name steht allerdings nicht auf der Liste. Ein Bekannter rät dir, künftig deutlich mehr Zeit am Hof zu verbringen.",
     [
-      "Mehr Zeit am Hof verbringen",
+      "Ich investiere in meine Zukunft am Hof.",
       "Deine Kontakte verbessern sich auf Kosten deines Vermögens.",
       -15,
       25,
       -20,
     ],
     [
-      "In das Gut investieren",
+      "Ich konzentriere mich auf meine eigenen Besitzungen.",
       "Dein Land wirft Gewinn ab, dein Einfluss sinkt.",
       15,
       -5,
@@ -117,20 +117,20 @@ const family = [
     "Eine Lücke im Budget",
     "Wie deckt ihr die fehlenden zehn Münzen?",
     [
-      "Das älteste Kind arbeitet",
+      "Das älteste Kind nimmt eine Arbeit auf.",
       "Für Schule und Erholung bleibt weniger Zeit.",
       15,
       -8,
       -25,
     ],
     [
-      "Mehr Schichten übernehmen",
+      "Ein Elternteil übernimmt zusätzliche Arbeitsstunden.",
       "Für die Eltern wird Schlaf knapp.",
       12,
       -20,
       0,
     ],
-    ["Enger wohnen", "Die Miete sinkt. Zum Lernen fehlt Ruhe.", 10, -10, -10],
+    ["Die Familie zieht in eine günstigere, kleinere Wohnung.", "Die Miete sinkt. Zum Lernen fehlt Ruhe.", 10, -10, -10],
   ],
   [
     "Brot wird teurer",
@@ -153,7 +153,7 @@ const family = [
   ],
   [
     "Ein Elternteil erkrankt",
-    "Ein Lohn fällt aus. Wie reagiert ihr?",
+    "Ein Elternteil kann nicht mehr arbeiten. Ein wichtiger Teil eures Einkommens fällt aus. Wie reagiert ihr?",
     [
       "Geld für Pflege ausgeben",
       "Die Erholung erleichtert die Rückkehr zur Arbeit.",
@@ -178,7 +178,7 @@ const family = [
   ],
   [
     "Gemeinsam für höhere Löhne?",
-    "Andere Beschäftigte wollen bessere Bedingungen aushandeln.",
+    "Andere Arbeiter der Fabrik wollen sich gemeinsam für bessere Löhne einsetzen. Sie bitten deine Familie um Unterstützung.",
     [
       "Bei der Arbeitsniederlegung mitmachen",
       "Ihr verliert Tageslohn und erhöht den Druck. Der Ausgang bleibt offen.",
@@ -351,7 +351,7 @@ const complete = (i) => local(i).done.length === worlds[i].steps.length;
 const finished = () => [0, 1, 2, 3].filter(complete);
 function home() {
   return (
-    '<div class="hero"><div><small>GESCHICHTE &nbsp; / &nbsp; KLASSE 8</small><h1>Wohin geht deine Zeitreise?</h1></div><span>Wähle ein Thema. Du kannst jederzeit wechseln.</span></div><div class="grid">' +
+    '<div class="hero"><div><small>GESCHICHTE &nbsp; / &nbsp; KLASSE 8</small><h1>Wohin geht deine Zeitreise?</h1></div><span>Wähle ein Thema. Du kannst jederzeit wechseln.</span></div><details><summary>Stell dir vor, du könntest für einen Tag in die Vergangenheit reisen …</summary><p>Würdest du am Hof eines Königs leben wollen? Für deine Freiheit kämpfen? Eine Welt voller neuer Erfindungen entdecken?</p><p>In den vergangenen Jahrhunderten haben Menschen die Welt grundlegend verändert. Manche wollten ihre Macht behalten, andere stellten alles infrage.</p><p>Entscheide selbst, welche Geschichte du entdecken möchtest!</p></details><div class="grid">' +
     worlds
       .map((v, i) => {
         let z = local(i);
@@ -439,6 +439,7 @@ function lesson() {
     (n === 2 && idx && state.role != null ? note(roles[state.role]) : "") +
     "</aside><article>" +
     p(s.body) +
+    Object.entries(s.terms || {}).map(([term, definition]) => '<details><summary>'+esc(term)+'</summary>'+p(definition)+'</details>').join('') +
     body +
     "<details " +
     (a.source ? "open" : "") +
@@ -466,6 +467,12 @@ function lesson() {
   );
 }
 function questions() {
+  if (!a.textRevision) {
+    if (s.kind === "quiz" && (a.i || 0) < s.questions.length) {
+      Object.assign(a, {chosen:[], check:false, tries:0});
+    }
+    a.textRevision = 2;
+  }
   let i = a.i || 0,
     Q = s.questions[i];
   if (!Q)
@@ -531,11 +538,17 @@ function questions() {
     html += note(
       show
         ? (correct ? "Richtig. " : "Auflösung. ") + Q.why
-        : "Noch nicht ganz. Prüfe jede Aussage am Material und versuche es erneut.",
+        : Q.hints?.[chosen[0]] || "Noch nicht ganz. Prüfe jede Aussage am Material und versuche es erneut.",
     );
+  if (show && i === s.questions.length - 1) {
+    if (s.kind === "quiz") html += b("Quiz wiederholen", () => {
+      Object.assign(a,{i:0, chosen:[], tries:0, check:false});
+    },"sub");
+    return [html + "</section>", true];
+  }
   if (show)
     html += b(
-      i === s.questions.length - 1 ? "Auswertung anzeigen" : "Nächste Frage →",
+      "Nächste Frage →",
       () => {
         a.i = i + 1;
         a.chosen = [];
@@ -600,7 +613,7 @@ function game(c) {
       h(next[0]) +
       p(
         c && path.length === 1 && path[0] === 2
-          ? "Eine weitere Einladung erreicht dein Landgut. " + next[1]
+          ? "Eine weitere Einladung erreicht dich. Diesmal soll ein besonders großes Fest in Versailles stattfinden. Mehrere Mitglieder deiner Familie drängen dich, daran teilzunehmen. " + next[1]
           : next[1],
       ) +
       next
@@ -618,10 +631,10 @@ function game(c) {
     html += c
       ? note(
           [
-            "Verschuldeter Adliger · Dein Vermögen ist fast aufgebraucht. Du könntest vom König Hilfe brauchen.",
-            "Königlicher Favorit · Du hast Einfluss, solange der König dir gewogen bleibt.",
-            "Unabhängiger Landadliger · Du bestimmst deinen Alltag, hast aber wenig Einfluss am Hof.",
-            "Geschickter Vermittler · Du balancierst Kontakte und eigene Interessen.",
+            "Der verschuldete Adlige · Dein Versuch, deinen gesellschaftlichen Rang zu behaupten, hat beinahe dein gesamtes Vermögen aufgebraucht. Du musst nun überlegen, ob du Besitz verkaufst oder den König um finanzielle Unterstützung bittest. Ausgerechnet dein Streben nach Einfluss könnte dich besonders abhängig vom König gemacht haben.",
+            "Der königliche Favorit · Du gehörst zu den angesehenen Persönlichkeiten am Hof. Du wirst regelmäßig eingeladen und kannst auf die Unterstützung des Königs hoffen. Allerdings hängt ein großer Teil deiner gesellschaftlichen Stellung davon ab, dass der König dir weiterhin wohlgesonnen bleibt.",
+            "Der unabhängige Landadlige · Du verfügst weiterhin über große Freiheit auf deinen Besitzungen. Über deinen Alltag kannst du weitgehend selbst bestimmen. Gleichzeitig hast du nur begrenzten Einfluss auf die Entscheidungen in Versailles.",
+            "Der geschickte Vermittler · Du hast versucht, zwischen den Erwartungen des Königs und deinen eigenen Interessen abzuwägen. Du verfügst über Kontakte am Hof und hast einen Teil deiner Unabhängigkeit bewahrt. Doch du musst dich immer wieder entscheiden, welchen Preis du für deinen gesellschaftlichen Einfluss bezahlen möchtest.",
           ][end],
         )
       : note(
@@ -631,7 +644,7 @@ function game(c) {
             "Schaut auf Gesundheit und Bildung. Was hat eure Entscheidung gekostet?",
         ) +
         p(
-          "Wie lassen sich Wohnungsnot, niedrige Löhne und schlechte Arbeitsbedingungen verbessern? Diese Probleme nannte man die soziale Frage. Beschäftigte organisierten sich in Gewerkschaften. Auch Schutzgesetze und Sozialversicherungen entstanden.",
+          "Viele Familien standen vor Entscheidungen, bei denen jede Möglichkeit Nachteile hatte. Die Armut schränkte ihren Handlungsspielraum stark ein. Deshalb entstanden im Laufe des 19. Jahrhunderts Arbeiterorganisationen, Gewerkschaften und verschiedene politische Forderungen nach besseren Arbeitsbedingungen. Auch Schutzgesetze und Sozialversicherungen entstanden.",
         );
   if (path.length)
     html += b(
@@ -648,10 +661,10 @@ function game(c) {
   return [html, path.length === 4];
 }
 const roles = [
-  "Camille, 14 · Bauernfamilie. Eure Ernte reicht kaum für die Abgaben.",
-  "Henri, 15 · Adelsfamilie. Dein Vater möchte seine Steuervorteile behalten.",
-  "Louise, 14 · Kaufmannsfamilie. Ihr seid wohlhabend, habt aber keine Adelsrechte.",
-  "Pierre, 15 · Werkstattfamilie. Brot wird teurer. Euer Einkommen bleibt gleich.",
+  "Camille, 14 Jahre · Du lebst mit deiner Familie auf einem Bauernhof. Ein großer Teil eurer Ernte wird für Abgaben benötigt. In diesem Jahr ist die Ernte besonders schlecht ausgefallen. Deine Eltern wissen nicht, wie sie genügend Brot für den Winter beschaffen sollen.",
+  "Henri, 15 Jahre · Dein Vater gehört dem Adel an und besitzt mehrere Landgüter. Deine Familie genießt gesellschaftliche Vorrechte und ist von bestimmten Steuern befreit. Dein Vater erwartet, dass diese Ordnung bestehen bleibt.",
+  "Louise, 14 Jahre · Deine Familie besitzt ein erfolgreiches Geschäft in Paris. Ihr habt mehr Geld als manche Adelsfamilien. Trotzdem besitzt deine Familie nicht dieselben gesellschaftlichen Vorrechte wie der Adel.",
+  "Pierre, 15 Jahre · Deine Familie lebt von der Arbeit deines Vaters in einer kleinen Werkstatt. Die Brotpreise steigen, sein Verdienst bleibt jedoch gleich. Immer häufiger reicht das Geld kaum für Lebensmittel.",
   "Luc, 14 · Du wohnst bei einem Dorfpfarrer. Er sieht die Not im Dorf und gehört selbst zur Geistlichkeit.",
 ];
 const spots = [
@@ -686,6 +699,7 @@ function match(pic) {
             ? "2 · Was könnten die Details bedeuten?"
             : "Was gehört zusammen?",
       ) +
+      (pic && !hits ? p("Du hast die wichtigsten Bildelemente entdeckt. Aber warum wollte Ludwig XIV. genau so dargestellt werden? Ordne jedem Bildelement seine mögliche Bedeutung zu.") : "") +
       ids
         .map((i) =>
           b(
@@ -793,7 +807,7 @@ function activity() {
               );
             })
             .join("") +
-          p("Öffne mindestens drei Berichte. Würdest du dein Urteil ändern?");
+          p("Öffne mindestens drei Berichte. Welche Information hältst du für besonders aussagekräftig? Bei welcher Information könnte ein eigenes Interesse dahinterstecken? Welche zusätzlichen Informationen benötigst du? Würdest du deine ursprüngliche Einschätzung verändern?");
       ok = Object.keys(a).filter((k) => k.startsWith("f")).length >= 3;
       break;
     case "role":
@@ -806,7 +820,7 @@ function activity() {
       else
         t =
           note(roles[state.role]) +
-          pick("view", "Was würdest du aus dieser Perspektive wollen?", [
+          pick("view", "Würdest du aus der Perspektive deiner Person die bestehende Gesellschaftsordnung verändern wollen?", [
             "Die Ordnung grundlegend ändern",
             "Einzelne Regeln verändern",
             "Die Ordnung beibehalten",
@@ -819,28 +833,28 @@ function activity() {
     case "island":
       t = [
         [
-          "Wer beschließt Gesetze?",
-          "Eine Person",
+          "Wer darf Gesetze bestimmen?",
+          "Eine einzelne erfahrene Person",
           "Gewählte Versammlung",
           "Alle per Abstimmung",
         ],
         [
-          "Wer urteilt über Verstöße?",
-          "Wer die Gesetze beschließt",
+          "Wer entscheidet über Gesetzesverstöße?",
+          "Die Person, die das Gesetz erlassen hat",
           "Unabhängige Richter",
           "Die Bevölkerung",
         ],
         [
-          "Religion",
-          "Eine verbindliche Religion",
-          "Freie Religionswahl",
-          "Nur private Ausübung",
+          "Wie geht ihr mit unterschiedlichen Religionen um?",
+          "Es gibt eine verbindliche Religion.",
+          "Jeder darf seine Religion selbst wählen.",
+          "Religiöse Überzeugungen dürfen nur privat gelebt werden.",
         ],
         [
-          "Kritik an der Regierung",
-          "Öffentlich erlaubt",
-          "Nur mit Genehmigung",
-          "Verboten",
+          "Darf die Regierung öffentlich kritisiert werden?",
+          "Kritik ist grundsätzlich erlaubt.",
+          "Kritik benötigt eine vorherige Genehmigung.",
+          "Kritik an der Regierung wird verboten.",
         ],
       ]
         .map(([x, ...y], i) => pick("r" + i, x, y))
@@ -850,7 +864,7 @@ function activity() {
         t +=
           h("Drei Konflikte. Ändere oben eine Regel und vergleiche.") +
           note(
-            "Ein Gesetzgeber wird der Bestechung beschuldigt. " +
+            "Eine Person, die Gesetze beschließt, wird beschuldigt, öffentliche Gelder für private Zwecke verwendet zu haben. Wer entscheidet über seine Schuld? " +
               [
                 "Er könnte am eigenen Urteil mitwirken.",
                 "Unabhängige Gerichte prüfen den Fall.",
@@ -861,19 +875,19 @@ function activity() {
                 : " Die Gesetzgebung ist auf mehrere verteilt."),
           ) +
           p(
-            "Montesquieu wollte Macht verteilen. Legislative beschließt Gesetze, Exekutive führt sie aus, Judikative urteilt.",
+            "Montesquieu (1689–1755) · Wenn dieselbe Person Gesetze beschließt, sie durchsetzt und über Verstöße urteilt, kann sie ihre Macht leicht missbrauchen. Montesquieu wollte diese Aufgaben deshalb voneinander trennen. Diese Idee nennen wir Gewaltenteilung. Die Legislative beschließt Gesetze, die Exekutive führt sie aus und die Judikative entscheidet über Rechtsstreitigkeiten.",
           ) +
           note(
-            "Eine Minderheit plant ein Gebetshaus. " +
+            "Eine religiöse Minderheit möchte ein eigenes Gebetshaus errichten. " +
               [
                 "Die Staatsreligion schließt sie aus.",
                 "Ihr Glaube ist geschützt.",
                 "Öffentliches Beten ist eingeschränkt.",
               ][a.r2],
           ) +
-          p("Voltaire wandte sich gegen religiöse Verfolgung.") +
+          p("Voltaire (1694–1778) kritisierte religiöse Verfolgung und setzte sich für mehr Toleranz ein. Menschen sollten wegen unterschiedlicher religiöser Überzeugungen nicht verfolgt werden.") +
           note(
-            "Eine Zeitung deckt einen Skandal auf. " +
+            "Eine Zeitung veröffentlicht einen kritischen Artikel über die Regierung. Die Regierung möchte die Veröffentlichung verhindern. " +
               [
                 "Sie kann Kritik veröffentlichen.",
                 "Die Regierung kann die Veröffentlichung verhindern.",
@@ -881,7 +895,7 @@ function activity() {
               ][a.r3],
           ) +
           p(
-            "Für Kant war der öffentliche Gebrauch der Vernunft wichtig. Welche Regel möchtest du ändern?",
+            "Immanuel Kant (1724–1804) · Menschen sollen den Mut haben, ihren eigenen Verstand zu benutzen. Damit das gelingt, müssen sie ihre Überlegungen auch öffentlich äußern dürfen. Welche Regel möchtest du ändern?",
           );
       break;
     case "vote":
@@ -933,26 +947,26 @@ function activity() {
           ) +
           h("Was tatsächlich geschah") +
           p(
-            "17. Juni 1789 · Vertreter des dritten Standes erklären sich zur Nationalversammlung.\n14. Juli · Menschen stürmen die Bastille, ein königliches Gefängnis.\n4. August · Die Abschaffung von Vorrechten beginnt. Was bedeutet das für deine Rolle?\n26. August · Die Nationalversammlung erklärt Menschen- und Bürgerrechte.\n1792 · Die Monarchie endet. Frankreich wird Republik.\n1793 · Ludwig XVI. wird hingerichtet.",
+            "17. Juni 1789 – Die Nationalversammlung\nVertreter des dritten Standes erklären sich zur Nationalversammlung. Sie beanspruchen, die französische Nation zu vertreten.\n\n14. Juli 1789 – Der Sturm auf die Bastille\nMenschen in Paris stürmen die Bastille, eine königliche Festung und ein Gefängnis. Das Ereignis wird zu einem Symbol für den Widerstand gegen die königliche Herrschaft.\n\n4. August 1789 – Das Ende der alten Vorrechte beginnt\nDie Nationalversammlung beschließt in einer nächtlichen Sitzung die Abschaffung zahlreicher Vorrechte und feudaler Verpflichtungen. Die tatsächliche Umsetzung dauert länger. Was könnte diese Entscheidung für deine Familie bedeuten?\n\n26. August 1789 – Die Menschen- und Bürgerrechte\nDie Nationalversammlung verkündet grundlegende Rechte wie Freiheit und Gleichheit vor dem Gesetz.\n\n1792 – Frankreich wird Republik\nDie Monarchie wird abgeschafft. Frankreich wird eine Republik.\n\n1793 – Der König wird hingerichtet\nLudwig XVI. wird wegen Hochverrats verurteilt und hingerichtet. In der Revolution gewinnen Gewalt und politische Verfolgung zunehmend an Bedeutung.",
           );
       break;
     case "rights":
       ok = true;
       [
         [
-          "Marie möchte wählen.",
+          "Marie möchte bei einer politischen Wahl ihre Stimme abgeben.",
           "Politische Mitsprache",
           "Frauen hatten kein politisches Wahlrecht.",
         ],
         [
-          "Jacques kann kaum Steuern zahlen.",
+          "Jacques besitzt kaum Vermögen und möchte politisch mitbestimmen.",
           "Politische Mitsprache",
           "1791 war das Wahlrecht für Männer unter anderem an eine Mindeststeuer gebunden.",
         ],
         [
-          "Jean wird in Saint-Domingue versklavt.",
+          "Jean lebt als versklavter Mensch in der französischen Kolonie Saint-Domingue und fordert seine Freiheit.",
           "Persönliche Freiheit",
-          "Die Erklärung beendete seine Versklavung nicht. 1791 erhoben sich versklavte Menschen. Der Nationalkonvent beschloss 1794 die Abschaffung der Sklaverei in den Kolonien. 1804 entstand das unabhängige Haiti.",
+          "Auch in der französischen Kolonie Saint-Domingue, dem heutigen Haiti, stellten Menschen die bestehende Ordnung infrage. 1791 begann dort ein großer Aufstand versklavter Menschen. Sie kämpften für ihre Freiheit. 1794 schaffte der französische Nationalkonvent die Sklaverei in den französischen Kolonien gesetzlich ab. Napoleon führte die Sklaverei 1802 in Teilen des französischen Kolonialreichs wieder ein. In Saint-Domingue setzte sich schließlich der Kampf um die Unabhängigkeit durch. 1804 entstand Haiti.",
         ],
         [
           "Antoine möchte trotz einfacher Herkunft ein Staatsamt.",
@@ -983,9 +997,10 @@ function activity() {
       });
       if (ok)
         t +=
+          p("Der Anspruch auf gleiche Rechte war revolutionär. In der politischen Wirklichkeit bestanden jedoch erhebliche Unterschiede fort. Frauen erhielten kein gleichberechtigtes politisches Wahlrecht. Auch Männer konnten zunächst nur unter bestimmten Voraussetzungen wählen. Die Versklavung in den französischen Kolonien bestand vorerst weiter.") +
           h("Olympe de Gouges antwortet") +
           p(
-            "Die Schriftstellerin veröffentlichte 1791 eine Erklärung der Rechte der Frau und Bürgerin. Artikel 1 lautet übersetzt\n„Die Frau wird frei geboren und bleibt dem Mann an Rechten gleich.“",
+            "Olympe de Gouges war eine französische Schriftstellerin. Sie kritisierte, dass Frauen trotz der Forderung nach Gleichheit politisch benachteiligt blieben.\n\nDeshalb veröffentlichte sie 1791 eine eigene Erklärung. Darin forderte sie unter anderem politische Mitbestimmung und gleiche Rechte für Frauen.\n\nSie griff dafür ganz bewusst die Formulierungen der Erklärung von 1789 auf.\n\nArtikel 1 der Erklärung der Rechte der Frau und Bürgerin, aus dem Französischen übersetzt\n„Die Frau wird frei geboren und bleibt dem Mann an Rechten gleich.“",
           );
       break;
     case "day": {
@@ -1017,7 +1032,7 @@ function activity() {
       );
       if (a.i || (a.check && (a.chosen?.includes(3) || a.tries >= 2)))
         t += p(
-          "Ein möglicher Fabriktag · 8 Stunden Schlaf, 10 Stunden Arbeit, 4 Stunden für Wege, Essen und Pflichten, 2 Stunden freie Zeit. Wofür bliebe dir kaum Zeit?",
+          "Ein möglicher Fabriktag · 8 Stunden Schlaf, 10 Stunden Arbeit, 4 Stunden für Wege, Essen und Pflichten, 2 Stunden freie Zeit. Für welche Dinge, die dir heute wichtig sind, hättest du damals vermutlich kaum Zeit gehabt?",
         );
       break;
     }
@@ -1042,7 +1057,7 @@ function activity() {
             (count * 4 - 150) +
             " Münzen.",
         ) +
-        p("Wer kann günstiger anbieten? Was passiert bei zu wenig Nachfrage?");
+        p("Warum können Maschinen langfristig einen Wettbewerbsvorteil bringen? Was passiert mit Handwerkern, die sich keine Maschine leisten können? Wer profitiert von günstigeren Produkten? Welche Nachteile können entstehen?");
       ok = a.demand != null;
       break;
     }
@@ -1116,7 +1131,7 @@ function bonus() {
     ];
   return (
     "<small>BONUS</small><h1>Was verbindet deine Entdeckungen?</h1>" +
-    p("Wähle zwei abgeschlossene Welten und eine Frage, die zu beiden passt.") +
+    p("Du hast inzwischen mindestens zwei verschiedene Themenwelten entdeckt. Auf den ersten Blick haben ein französischer König, ein Philosoph und ein Fabrikkind vielleicht wenig miteinander zu tun.\n\nDoch viele Fragen beschäftigen Menschen über Jahrhunderte hinweg. Manche davon diskutieren wir noch heute.\n\nWähle zwei Themenwelten aus, die du bereits bearbeitet hast, und eine große Frage, die zu beiden passt. Beantworte die Frage für beide Themenwelten. Verwende jeweils mindestens ein konkretes historisches Beispiel.") +
     f
       .map((i) =>
         b(
@@ -1145,7 +1160,7 @@ function bonus() {
           .join("") +
         field(
           "end" + data.question + pair.join("-"),
-          "Was ist ähnlich oder verschieden? Wie urteilst du heute und warum?",
+          "Vergleiche deine beiden Antworten. Welche Gemeinsamkeiten oder Unterschiede erkennst du? Wie würdest du die ausgewählte Frage heute selbst beantworten? Begründe deine Meinung.",
         ) +
         b("Drucken", () => print())
       : "")
