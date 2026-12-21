@@ -1290,21 +1290,64 @@ function expedition(){
  ['Ohne längere Pausen weitermarschieren.',5,20,15,'Du sparst Zeit, aber erschöpfte Menschen und Pferde können kaum Schritt halten.'],
  ['Regelmäßig anhalten und Unterkünfte suchen.',20,5,10,'Schutz vor der Kälte hilft den Kranken. Der längere Weg kostet Vorräte.'],
  ['Die Armee in kleinere Gruppen aufteilen.',10,10,20,'Kleine Gruppen finden leichter Unterkunft, können aber Wagen und Pferde schlechter gemeinsam nutzen.']]]];
- let actions=a.moves??=[],values=[100,100,100],names=['Vorräte','Gesundheit der Soldaten','Transportfähigkeit'],log=[];
+ function retreat(actions){
+ let values=[100,100,100],names=['Vorräte','Gesundheit der Soldaten','Transportfähigkeit'],log=[];
  actions.forEach((v,i)=>{
    let row=stages[i][2][v],cold=i===3?[15,0,5][actions[1]]:0;
    let losses=values.map((z,j)=>Math.min(z,row[j+1]+(j===1?cold+(i===3&&values[0]<40?5:0):0)));
    values=values.map((z,j)=>z-losses[j]);
    log.push('<details '+(i===actions.length-1?'open':'')+'><summary>'+row[0]+'</summary>'+p(row[4]+(cold?' Der verzögerte Aufbruch kostet zusätzlich '+cold+' Gesundheitspunkte.':'')+(i===3&&values[0]+losses[0]<40?' Knappe Vorräte kosten weitere 5 Gesundheitspunkte.':''))+p(losses.map((l,j)=>names[j]+' −'+l).join(' · '))+'</details>')
  });
+ const capacities=values.map((v,i)=>Math.min(10,Math.floor(v/[5,6,8][i])));
+ return {values,names,log,capacities,count:Math.min(...capacities)}
+ }
+ const actions=a.moves??=[];
+ const {values,names,log,capacities,count}=retreat(actions);
+ title('Wie viele Gruppen erreichen das nächste Lager?');
+ say('Du begleitest zehn Gruppen auf dem Rückweg. Damit eine Gruppe die letzte Etappe schafft, braucht sie Essen, genügend Menschen, die noch marschieren können, und Wagen für die Erschöpften.');
+ info('Spielregel pro Gruppe · 5 Punkte Vorräte, 6 Punkte Gesundheit und 8 Punkte Transportfähigkeit. Alle drei müssen reichen. Der niedrigste Gruppenwert entscheidet.');
  t+='<small>Route · schematisch</small><svg viewBox="0 0 400 103" width="100%" role="img" aria-label="Von der Memel über Smolensk nach Moskau und zurück"><rect width="400" height="103" rx="14" fill="#f3ecd9"/><path d="M56 52 Q165 18 219 41 T350 33 M350 39 Q247 92 56 60" fill="none" stroke="#997e5a" stroke-dasharray="5 4"/><g font-size="14"><text x="12" y="40">Memel</text><text x="139" y="23">Smolensk</text><text x="305" y="23">Moskau</text><text x="142" y="92">← Rückweg</text></g><circle fill="#922e21" r="7" cx="'+[56,350,291,176,56][actions.length]+'" cy="'+[52,33,58,68,60][actions.length]+'"/></svg>';
  values.forEach((v,i)=>t+='<label>'+names[i]+' · '+v+' / 100<progress value="'+v+'" max="100"></progress></label>');
  say('Vereinfachte Spielwerte, keine historischen Messdaten.');
- t+=log.join('')+(actions.length?b('Neu spielen',()=>{a.moves=[];delete a.q},'chip'):'');
+ const restart=()=>{
+   if(actions.length===4)a.previous=actions.slice();
+   a.moves=[];delete a.q;
+   requestAnimationFrame(()=>document.querySelector('article progress')?.scrollIntoView({block:'center'}))
+ };
+ t+=log.join('');
  if(actions.length<4){
-  let [label,text,rows]=stages[actions.length]; title(label);say(text);
-  rows.forEach(([x],i)=>t+=b(x,()=>actions.push(i)));return stop()
+  let [label,text,rows]=stages[actions.length];
+  t+='<section data-follow><small>Entscheidung '+(actions.length+1)+' von 4</small>';title(label);say(text);
+  rows.forEach(([x],i)=>t+=b(x,()=>actions.push(i)));
+  t+='</section>';
+  if(actions.length)t+=b('Von vorn beginnen',restart,'chip');
+  return stop()
  }
+ t+='<section data-follow aria-live="polite"><small>Dein Rückzug · Spielergebnis</small>';
+ title(count+' von 10 Gruppen erreichen das Lager');
+ t+='<div aria-hidden="true" style="display:flex;gap:4px">'+Array.from({length:10},(_,i)=>'<span style="flex:1;height:22px;border-radius:4px;background:'+(i<count?'#175950':'#dedbd1')+'"></span>').join('')+'</div>';
+ say(count===10?'Alle kommen im Lager an. Die Wagen nehmen die Erschöpften mit und die Vorräte reichen bis zum Ziel.':(10-count===1?'Eine Gruppe braucht':(10-count)+' Gruppen brauchen')+' unterwegs noch Hilfe. Wie es für sie weitergeht, bleibt offen.');
+ const bottlenecks=['Für weitere Gruppen fehlt Essen.','Zu viele Menschen sind zu erschöpft für den Fußmarsch.','Es fehlen Wagen und Pferde für die Erschöpften.'];
+ if(count<10)info(bottlenecks.filter((_,i)=>capacities[i]===count).join(' '));
+ title('Wie kommt das Ergebnis zustande?');
+ values.forEach((v,i)=>say(names[i]+' · '+v+' Punkte reichen für '+(capacities[i]===10?'alle 10':capacities[i])+' Gruppen.'));
+ if(a.previous){
+   const last=retreat(a.previous).count;
+   info('Vorheriger Versuch · '+last+' von 10 Gruppen. '+(last===count?'Du hast gleich viele Gruppen ins Lager gebracht.':'Diesmal erreichen '+Math.abs(count-last)+' '+(Math.abs(count-last)===1?'Gruppe':'Gruppen')+(count>last?' mehr':' weniger')+' das Ziel.'));
+ }
+ let alternatives=[];
+ stages.forEach(([label,_,rows],i)=>rows.forEach(([choice],j)=>{
+   if(actions[i]===j)return;
+   let changed=actions.slice();changed[i]=j;
+   alternatives.push({label,choice,score:retreat(changed).count})
+ }));
+ alternatives.sort((x,y)=>y.score-x.score);
+ const other=alternatives[0].score>count?alternatives[0]:alternatives[alternatives.length-1];
+ title('Was wäre anders gelaufen?');
+ say('Ändere gedanklich nur eine Entscheidung bei „'+other.label+'“ und wähle „'+other.choice+'“');
+ info('Dann wären im Spiel '+other.score+' von 10 Gruppen angekommen. Alle anderen Entscheidungen bleiben gleich.');
+ say('Die zehn Gruppen und ihre Ankunft sind erfunden. Aus diesen Punkten lässt sich nicht berechnen, wie viele Menschen 1812 überlebt hätten.');
+ t+=b('Noch einmal spielen und vergleichen',restart,'chip')+'</section>';
  title('Was geschah tatsächlich?');
  say('Napoleon blieb ungefähr fünf Wochen in Moskau und hoffte vergeblich auf Friedensverhandlungen. Erst am 19. Oktober 1812 begann der Rückzug.\n\nEin Großteil seiner Armee kehrte nicht zurück. Hunger, Krankheiten, Erschöpfung, Kämpfe und schließlich die extreme Kälte führten zu verheerenden Verlusten.\n\nBereits vor dem Einbruch des Winters hatte Napoleon viele Soldaten verloren.');
  ok=choose('q','Warum scheiterte Napoleons Russlandfeldzug?',['Ausschließlich wegen der niedrigen Temperaturen.','Weil seine Armee von Beginn an zu klein war.','Weil mehrere Probleme wie Versorgungsmangel, Entfernungen, Kämpfe und Kälte zusammenwirkten.'],2,'Mehrere Ursachen verstärkten sich gegenseitig.');break}
