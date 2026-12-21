@@ -1257,7 +1257,7 @@ function expedition(){
  case 41:
  if(!picture('crown','Jacques-Louis David · Die Krönung Napoleons, 1806–1807 · Louvre',[
  [56,62,'Napoleon','Der neue Kaiser steht im Mittelpunkt der Handlung und hält die Krone selbst in den Händen.','Stehende Figur mit erhobenen Armen'],
- [48,74,'Joséphine','Die neue Kaiserin kniet vor Napoleon und wird von ihm gekrönt.','Kniende Frau in der Mitte'],
+ [48,74,'Joséphine, Napoleons Ehefrau','Die neue Kaiserin kniet vor Napoleon und wird von ihm gekrönt.','Kniende Frau in der Mitte'],
  [68,66,'Papst Pius VII.','Seine Anwesenheit verleiht der Krönung religiöse Bedeutung.','Sitzender Geistlicher rechts in Weiß'],
  [44.7,55,'Napoleons Mutter','Sie sitzt gut sichtbar auf der Tribüne und beobachtet die Zeremonie.','Frau auf der Tribüne oberhalb der Kaiserin'],
  [41,83,'Krönungsmantel','Der prächtige Mantel mit Goldverzierungen erinnert an traditionelle Herrscherdarstellungen.','Roter Stoff links unten neben der Kaiserin']]))return stop();
