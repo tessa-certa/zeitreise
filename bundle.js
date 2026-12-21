@@ -1225,7 +1225,7 @@ function expedition(){
    title(q<0?'Alles gefunden!':'Finde im Bild: '+points[q][2]);
    say('Tippe auf den passenden Bildpunkt. Zum Erkunden kannst du das Bild vergrößern und verschieben.');
    t+=b(zoom===1?'Vergrößern +':'Verkleinern −',()=>a.zoom=zoom===1?2:1,'chip');
-   if(file==='crown') t+=b(a.hidePoints?'Markierungen einblenden':'Markierungen ausblenden',()=>{a.hidePoints=!a.hidePoints},'chip');
+   t+=b(a.hidePoints?'Markierungen einblenden':'Markierungen ausblenden',()=>{a.hidePoints=!a.hidePoints},'chip');
    t+='<div class="pan"><div class="plate" style="min-width:'+zoom*470+'px;width:'+zoom*100+'%"><img alt="'+caption+'" src="./assets/'+file+'.webp">';
    if(!a.hidePoints) points.forEach(([x,y,name],i)=>{
     t+='<span style="left:'+x+'%;top:'+y+'%">'+b(found.includes(i)?'✓':String((i*3+2)%5+1),()=>{
