@@ -324,7 +324,9 @@ function render(top = false) {
     a = state.steps[idx] ??= {};
     html = lesson();
   } else html = home();
+
   root.innerHTML = html;
+
   save();
   if (top) {
     root.focus({ preventScroll: true });
@@ -336,9 +338,16 @@ root.onclick = (e) => {
   if (!el) return;
   let f = handlers[el.dataset.b];
   if (!f) return;
+  const pan=root.querySelector('.pan');
+  const expanded=Array.from(root.querySelectorAll('details')).map(d=>d.open?d.querySelector('summary')?.textContent:null);
+  const offsets=pan?[pan.scrollLeft,pan.scrollTop]:null;
   f();
   if (el.isConnected === false) return;
   draw();
+  if(n>=4&&s&&[41,50,52].includes(n*10+idx))root.querySelectorAll('details').forEach(d=>{
+    if(expanded.includes(d.querySelector('summary')?.textContent))d.open=true
+  });
+  if(offsets&&root.querySelector('.pan'))root.querySelector('.pan').scrollTo(...offsets);
   let next = $("[data-follow]");
   if (next && next.getBoundingClientRect().top > innerHeight - 100)
     next.scrollIntoView({ block: "center" });
@@ -348,12 +357,12 @@ addEventListener("hashchange", () => {
   draw(true);
 });
 const complete = (i) => local(i).done.length === worlds[i].steps.length;
-const finished = () => [0, 1, 2, 3].filter(complete);
+const finished = () => sequence.filter(complete);
 function home() {
   return (
     '<div class="hero"><div><small>GESCHICHTE &nbsp; / &nbsp; KLASSE 8</small><h1>Wohin geht deine Zeitreise?</h1></div><span>Wähle ein Thema. Du kannst jederzeit wechseln.</span></div><details><summary>Stell dir vor, du könntest für einen Tag in die Vergangenheit reisen …</summary><p>Würdest du am Hof eines Königs leben wollen? Für deine Freiheit kämpfen? Eine Welt voller neuer Erfindungen entdecken?</p><p>In den vergangenen Jahrhunderten haben Menschen die Welt grundlegend verändert. Manche wollten ihre Macht behalten, andere stellten alles infrage.</p><p>Entscheide selbst, welche Geschichte du entdecken möchtest!</p></details><div class="grid">' +
-    worlds
-      .map((v, i) => {
+    sequence
+      .map(i => { const v=worlds[i];
         let z = local(i);
         return link(
           '<img src="./assets/' +
@@ -404,7 +413,7 @@ function finish() {
     idx === w.steps.length - 1 ? "/pass" : "/" + n + "/" + (idx + 1);
 }
 function lesson() {
-  let [body, ok] = activity();
+  let [body, ok] = s.kind==="expedition" ? expedition() : activity();
   if (ok && s.questions.length) {
     let [test, end] = questions();
     body += test;
@@ -445,12 +454,14 @@ function lesson() {
     (n === 2 && idx && state.role != null ? note(roles[state.role]) : "") +
     "</aside><article>" +
     p(s.body) +
+    (n===4&&idx===0?p("Stell dir vor, du lebst zu dieser Zeit in Frankreich. Seit Jahren herrschen politische Unruhen. Welches Versprechen würde dich am meisten überzeugen?"):"") +
     Object.entries(s.terms || {}).map(([term, definition]) => '<details><summary>'+esc(term)+'</summary>'+p(definition)+'</details>').join('') +
     body +
     "<details " +
     (a.source ? "open" : "") +
     "><summary>Woher wissen wir das?</summary>" +
     p(s.source) +
+    (n>=4 ? '<a target="_blank" rel="noopener noreferrer" href="https://www.bpb.de/'+(n===5&&idx===2?'themen/medien-journalismus/bilder-in-geschichte-und-politik/73187/nationale-symbole/':'shop/zeitschriften/izpb/das-19-jahrhundert-315/142105/1800-bis-1850/')+'">Weiterlesen bei der bpb ↗</a>' : '') +
     (s.link
       ? '<a target="_blank" rel="noopener noreferrer" href="https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/' +
         s.link[1] +
@@ -1075,10 +1086,7 @@ function pass() {
     p(
       "Hier auf diesem Gerät gespeichert. Keine Namen eingeben. Sichere deine Gedanken per Screenshot oder Druck.",
     ) +
-    worlds
-      .map(
-        (v, i) =>
-          "<article><small>" +
+    sequence.map(i=>{const v=worlds[i]; return "<article><small>" +
           (complete(i)
             ? "✦ " + v.badge
             : local(i).done.length + " von " + v.steps.length + " Stationen") +
@@ -1086,7 +1094,7 @@ function pass() {
           h(v.title) +
           (complete(i) ? field("pass" + i, v.pass) : "") +
           link("Zur Themenwelt →", i + "/" + local(i).last) +
-          "</article>",
+          "</article>"} ,
       )
       .join("") +
     bonuslink() +
@@ -1148,6 +1156,256 @@ function bonus() {
       : "")
   );
 }
+"use strict";
+function episode(title,body,source,terms={}){return {title,body:body.replaceAll('|','\n\n'),source,terms,questions:[],kind:'expedition'}}
+worlds.push({
+ title:'Napoleon',time:'Frankreich und Europa · 1799–1815',lead:'Napoleon – Held oder Diktator?',badge:'Macht und Widersprüche erkannt',credit:'Jacques-Louis David · Napoleon beim Überschreiten der Alpen, Malmaison',
+ pass:'Napoleon behauptete, wichtige Errungenschaften der Französischen Revolution zu bewahren. Würdest du ihm zustimmen? Nenne ein Beispiel, das für diese Behauptung spricht, und eines, das dagegenspricht. Entscheide anschließend, welches Argument dich stärker überzeugt.',
+ steps:[
+ episode('Vom Soldaten zum Kaiser','Frankreich, 1799.|Die Französische Revolution liegt bereits zehn Jahre zurück. Die Menschen haben gegen die Macht des Königs gekämpft und Freiheit und Gleichheit gefordert. Der König wurde hingerichtet und Frankreich zur Republik erklärt.|Doch das Land kommt nicht zur Ruhe. Verschiedene Regierungen wechseln sich ab, Frankreich führt Krieg gegen andere europäische Staaten und viele Menschen wünschen sich endlich Sicherheit und Ordnung.|In dieser Situation gewinnt ein junger General immer mehr an Bedeutung. Sein Name ist Napoleon Bonaparte.|Napoleon stammt aus einer wenig wohlhabenden Adelsfamilie auf der Insel Korsika. Durch seine militärischen Erfolge wird er in Frankreich berühmt. Viele Menschen sehen in ihm einen Helden.|Doch Napoleon will mehr als nur ein erfolgreicher General sein.','Das Deutsche Historische Museum beschreibt die Revolutionskriege und den Staatsstreich vom 9. November 1799. Verfassungen und Ernennungsurkunden dokumentieren Napoleons Ämter.',{Republik:'Staat ohne Monarchen an der Spitze.',Konsul:'Titel der Regierungschefs Frankreichs ab 1799. Der Erste Konsul hatte die größte Macht.'}),
+ episode('Ein Bild für die Ewigkeit','Am 2. Dezember 1804 findet in der Kathedrale Notre-Dame in Paris ein außergewöhnliches Ereignis statt.|Napoleon wird zum Kaiser der Franzosen gekrönt. Sogar der Papst ist aus Rom angereist.|Napoleon möchte, dass sich die Menschen noch viele Jahre später an diesen Tag erinnern. Deshalb beauftragt er den berühmten Maler Jacques-Louis David damit, die Krönung auf einem riesigen Gemälde festzuhalten.|Doch wie zuverlässig ist ein Bild, das der dargestellte Herrscher selbst in Auftrag gegeben hat?','Jacques-Louis David, Die Krönung Napoleons, 1806–1807, Louvre, Paris. Das Schloss Versailles erläutert im Bildrätsel Le Sacre de Napoléon, welche Personen David nachträglich einfügte.'),
+ episode('Freiheit für alle?','Freiheit, Gleichheit und Brüderlichkeit – diese Ideen hatten während der Französischen Revolution eine wichtige Rolle gespielt.|Napoleon übernahm einige dieser Ideen. Andere schränkte er wieder ein.|1804 führte er ein neues Gesetzbuch ein, den sogenannten Code civil. Darin wurde beispielsweise geregelt, wem Eigentum gehörte, welche Rechte Familienmitglieder hatten und welche Regeln beim Abschluss von Verträgen galten.|Viele Menschen erhielten dadurch mehr Rechtssicherheit. Doch nicht alle profitierten gleichermaßen von Napoleons Herrschaft.','Code civil des Français (1804), Artikel 213, deutsche Übersetzung. Die Fondation Napoléon dokumentiert auch die Kontrolle der Zeitungen. Nicht alle Maßnahmen stammen aus dem Gesetzbuch.',{Zivilrecht:'Regeln für die Beziehungen von Privatpersonen untereinander, etwa beim Kauf oder bei einer Heirat.'}),
+ episode('Der Weg nach Moskau','Im Jahr 1812 beherrscht Napoleon große Teile Europas. Doch der russische Zar Alexander I. widersetzt sich zunehmend seiner Politik.|Napoleon entscheidet sich für einen Feldzug gegen Russland. Mit einer riesigen Armee aus verschiedenen europäischen Ländern zieht er nach Osten.|Er erwartet einen schnellen Sieg. Doch die russische Armee zieht sich immer weiter zurück. Die Wege werden länger und die Versorgung der Soldaten wird immer schwieriger.|Du gehörst zu Napoleons militärischen Beratern. Deine Aufgabe ist es, möglichst viele Soldaten sicher zurückzubringen.|Welche Entscheidungen triffst du?','Die Fondation Napoléon rekonstruiert den Feldzug von 1812 aus Briefen und Berichten. Die Beraterrolle, Handlungsalternativen und Spielwerte sind erfunden.',{Zar:'Titel des russischen Herrschers.',Nachschub:'Lebensmittel, Kleidung und Ausrüstung, die der Armee nachgeliefert werden.'}),
+ episode('Held oder Diktator?','Nach dem gescheiterten Russlandfeldzug schließen sich mehrere europäische Staaten gegen Napoleon zusammen.|1813 wird er in der Völkerschlacht bei Leipzig besiegt. 1814 muss er auf seine Herrschaft verzichten.|Zwar gelingt ihm noch einmal die Rückkehr an die Macht, doch nach seiner endgültigen Niederlage bei Waterloo im Jahr 1815 wird er auf die abgelegene Insel St. Helena im Atlantik gebracht.|Dort stirbt er 1821.|Bis heute wird darüber gestritten, wie Napoleon zu beurteilen ist.','Die vier Perspektiven sind erfunden. Grundlage sind die Rechtslage im Code civil, die Pressepolitik und die Teilnahme badischer Truppen am Russlandfeldzug.',{Diktator:'Ein Herrscher, der weitgehend ohne wirksame politische Kontrolle regiert.'})
+ ]},{
+ title:'Revolution 1848',time:'Deutscher Bund · 1815–1849',lead:'Was würdest du für deine Freiheit riskieren?',badge:'Für Freiheit und Rechte',credit:'Der Zug zum Hambacher Schloss · 1832, zeitgenössische Darstellung',
+ pass:'Eine Schülerin behauptet: „Die Revolution von 1848 war völlig umsonst.“ Würdest du ihr zustimmen? Erkläre, welches wichtige Ziel die Revolutionäre damals nicht erreichten und welche ihrer Forderungen heute selbstverständlich geworden sind.',
+ steps:[
+ episode('Deutschland gibt es noch nicht?','Stell dir vor, du wohnst im Jahr 1820 in Mannheim und möchtest deine Verwandten in der Nähe von Neustadt an der Weinstraße besuchen.|Heute würdest du dafür nur eine kurze Fahrt benötigen. Damals würdest du jedoch von einem Staat in einen anderen reisen.|Mannheim gehört zum Großherzogtum Baden. Neustadt gehört zum Königreich Bayern.|Einen gemeinsamen deutschen Nationalstaat gibt es zu dieser Zeit noch nicht.|Nach der Niederlage Napoleons haben sich die europäischen Herrscher auf dem Wiener Kongress getroffen, um Europa neu zu ordnen.|1815 entsteht der Deutsche Bund. Zu ihm gehören zunächst 39 Staaten. Diese besitzen eigene Regierungen, Gesetze und teilweise sogar unterschiedliche Währungen.','Die Deutsche Bundesakte von 1815 regelt den Zusammenschluss. Die heutige Übersichtskarte zeigt den Zeitraum 1815–1866 mit späteren Veränderungen.',{Staatenbund:'Zusammenschluss von Staaten, die selbstständig bleiben.',Nationalstaat:'Ein Staat, dessen Bevölkerung sich als gemeinsame Nation versteht.',Zoll:'Eine Abgabe, die beim Transport von Waren über bestimmte Grenzen bezahlt werden muss.'}),
+ episode('Diese Zeitung darf nicht erscheinen!','Du arbeitest im Jahr 1820 für eine kleine Zeitung.|Viele Menschen fordern inzwischen mehr Freiheit, eine Verfassung und einen gemeinsamen deutschen Staat. Die Herrscher fürchten jedoch, dass solche Forderungen zu einer Revolution führen könnten.|1819 beschließen die Regierungen des Deutschen Bundes deshalb die Karlsbader Beschlüsse. Universitäten werden überwacht, politische studentische Vereinigungen verboten und die Pressefreiheit eingeschränkt.|Zeitungen müssen nun vor ihrer Veröffentlichung von staatlichen Beamten kontrolliert werden.|Diese Kontrolle nennt man Zensur.','Das Bundes-Preßgesetz vom 20. September 1819 schrieb eine Vorprüfung vor. Die Zeitung ist erfunden. Die tatsächliche Praxis unterschied sich zwischen den einzelnen Staaten.',{Volksvertretung:'Eine Gruppe von Abgeordneten, die für die Bevölkerung politische Entscheidungen trifft.'}),
+ episode('Schwarz, Rot, Gold!','Am 27. Mai 1832 machen sich Zehntausende Menschen auf den Weg zum Hambacher Schloss in der Pfalz.|Sie kommen aus unterschiedlichen deutschen Staaten, aber auch aus anderen europäischen Ländern. Unter ihnen befinden sich Handwerker, Studenten, Journalisten und Kaufleute. Ausdrücklich sind auch Frauen eingeladen worden.|Die Veranstaltung ist als Fest angekündigt. Doch die Teilnehmerinnen und Teilnehmer wollen vor allem politische Veränderungen erreichen.|Sie fordern Freiheit, politische Mitbestimmung und die Einheit Deutschlands.|Viele tragen Fahnen in drei Farben, die du wahrscheinlich schon kennst.','Einladungen, Festreden und Darstellungen des Festzugs von 1832 berichten über die Teilnehmer und ihre Forderungen. Die bpb untersucht die Fahnen als nationale Symbole.'),
+ episode('Auf die Barrikaden!','Berlin, 18. März 1848.|Du bist 17 Jahre alt und arbeitest als Lehrling in einer Druckerei. Seit Wochen wird überall über politische Veränderungen gesprochen.|In Frankreich wurde der König gestürzt. Auch in vielen deutschen Städten gehen die Menschen auf die Straße. Sie fordern unter anderem Pressefreiheit, politische Mitbestimmung und eine Verfassung.|In den vergangenen Jahren haben schlechte Ernten und hohe Lebensmittelpreise vielen Familien das Leben zusätzlich erschwert.|Heute versammeln sich Tausende Menschen vor dem Berliner Schloss. Der preußische König hat politische Zugeständnisse angekündigt.|Dein Freund möchte mit dir zum Schlossplatz gehen. Deine Eltern haben Angst, dass es zu Gewalt kommen könnte.|Was tust du?','Die persönliche Geschichte und die drei Nachrichten sind erfunden. Die Schüsse und die Berliner Straßenkämpfe vom 18. und 19. März 1848 sind in zeitgenössischen Berichten dokumentiert.',{Barrikade:'Sperre aus Gegenständen, mit der Menschen eine Straße blockieren.',Zugeständnis:'Wenn jemand auf einen Teil der Forderungen anderer eingeht.'}),
+ episode('Gestalte dein eigenes Deutschland!','Frankfurt am Main, 18. Mai 1848.|In der Frankfurter Paulskirche versammeln sich die Abgeordneten des ersten frei gewählten gesamtdeutschen Parlaments.|Sie haben eine außergewöhnliche Aufgabe. Sie sollen einen gemeinsamen deutschen Staat schaffen und dafür eine Verfassung erarbeiten.|Eine Verfassung legt die wichtigsten Regeln eines Staates fest. Sie bestimmt beispielsweise, wer politische Entscheidungen treffen darf und welche Rechte die Menschen besitzen.|Doch die Abgeordneten sind sich in vielen Fragen uneinig.|Jetzt übernimmst du ihren Platz.','Verfassung des Deutschen Reiches vom 28. März 1849 und Reichswahlgesetz vom 12. April 1849. Die fünf Spielartikel fassen ausgewählte Bestimmungen vereinfacht zusammen.',{Grundrechte:'Grundlegende Rechte, die Menschen gegenüber dem Staat schützen.',Abgeordnete:'Personen, die gewählt wurden, um im Parlament die Bevölkerung zu vertreten.'})
+ ]});
+const sequence=[0,1,2,4,5,3];
+function expedition(){
+ let t='',ok=true;
+ const say=x=>t+=p(x), title=x=>t+=h(x), info=x=>t+=note(x);
+ function choose(k,label,opts,right,feedback){
+   if(label)title(label);
+   let v=a[k];
+   opts.forEach((x,i)=>t+=b(x,()=>a[k]=i,v===i?'chosen':''));
+   if(v==null)return false;
+   if(right!=null&&v!==right){info('Überdenke deine Auswahl und versuche es noch einmal.');return false}
+   if(feedback)info(Array.isArray(feedback)?feedback[v]:feedback);
+   return true
+ }
+ function multi(label,opts,correct,limit){
+   title(label);
+   let list=a.list??=[];
+   opts.forEach((x,i)=>t+=b((list.includes(i)?'✓ ':'')+x,()=>{
+     a.checked=false;
+     if(list.includes(i))list.splice(list.indexOf(i),1);
+     else if(!limit||list.length<limit)list.push(i)
+   },list.includes(i)?'chosen':''));
+   if(!correct)return list.length===limit;
+   t+=b('Auswahl prüfen',()=>a.checked=true,'chip');
+   if(!a.checked)return false;
+   let good=opts.every((_,i)=>list.includes(i)===correct.includes(i));
+   info(good?'Richtig zugeordnet!':'Prüfe noch einmal, welche Aussagen passen. Tippe erneut, um eine Auswahl aufzuheben.');
+   return good
+ }
+ function pairs(rows,options,answers){
+   let count=0;
+   rows.forEach(([label,txt],i)=>{
+     let v=a['m'+i],good=v===answers[i];
+     if(good)count++;
+     t+='<details '+(a.open===i?'open':'')+'><summary>'+(good?'✓ ':'')+label+'</summary>'+p(txt);
+     options.forEach((x,j)=>t+=b(x,()=>{a.open=i;a['m'+i]=j},v===j?'chosen':''));
+     if(v!=null)info(good?'Richtig zugeordnet.':'Schau dir die Karte noch einmal an.');
+     t+='</details>'
+   });
+   info(count+' von '+rows.length+' zugeordnet');
+   return count===rows.length
+ }
+ function picture(file,caption,points){
+   const zoom=a.zoom||1;
+   let found=a.found??=[];
+   let q=points.findIndex((_,i)=>!found.includes(i));
+   title(q<0?'Alles gefunden!':'Finde im Bild: '+points[q][2]);
+   say('Tippe auf den passenden Bildpunkt. Zum Erkunden kannst du das Bild vergrößern und verschieben.');
+   t+=b(zoom===1?'Vergrößern +':'Verkleinern −',()=>a.zoom=zoom===1?2:1,'chip');
+   t+='<div class="pan"><div class="plate" style="min-width:'+zoom*470+'px;width:'+zoom*100+'%"><img alt="'+caption+'" src="./assets/'+file+'.webp">';
+   points.forEach(([x,y,name],i)=>{
+    t+='<span style="left:'+x+'%;top:'+y+'%">'+b(found.includes(i)?'✓':String((i*3+2)%5+1),()=>{
+     a.hit=i;
+     if(q===i)found.push(i)
+    },found.includes(i)?'chosen':'')+'</span>'
+   });
+   t+='</div></div><figcaption>'+caption+'</figcaption>';
+   if(a.hit!=null) info(found.includes(a.hit)?points[a.hit][2]+' · '+points[a.hit][3]:'Noch nicht ganz. Probiere einen anderen Bildpunkt.');
+   t+='<details><summary>Textalternative und Hinweise</summary>';
+   points.forEach(([x,y,name,desc,hint],i)=>t+=b(hint,()=>{a.hit=i;if(q===i)found.push(i)},found.includes(i)?'chosen':''));
+   t+='</details>';
+   return q<0
+ }
+ const stop=()=>[t,false];
+ switch(n*10+idx){
+ case 40:{
+ if(!choose('wish','Was würdest du dir wünschen?',['Eine starke Regierung, die für Sicherheit sorgt.','Mehr politische Mitbestimmung für die Bevölkerung.','Die Rückkehr des Königs und der alten Ordnung.','Ein Ende der Kriege mit anderen Ländern.'],null,['So dachten viele Menschen in Frankreich. Napoleon versprach ihnen Stabilität und Ordnung.','Für viele Anhänger der Revolution blieb die politische Mitbestimmung besonders wichtig.','Auch nach der Revolution gab es Menschen, die sich die Monarchie zurückwünschten.','Die jahrelangen Kriege belasteten zahlreiche Familien. Auch Napoleon versprach zunächst Frieden.']))return stop();
+ title('Napoleons Aufstieg');
+ say('1799 stürzt Napoleon gemeinsam mit anderen Politikern die bestehende Regierung. Einen solchen gewaltsamen oder rechtswidrigen Machtwechsel nennt man Staatsstreich.\n\nNapoleon wird Erster Konsul und damit zum mächtigsten Mann Frankreichs. 1802 lässt er sich zum Konsul auf Lebenszeit ernennen. Nur zwei Jahre später geht er noch einen Schritt weiter.');
+ say('Ordne die Ereignisse vom frühesten zum spätesten. Ziehe die Karten oder tippe zwei Karten zum Tauschen an.');
+ let order=a.order??=[2,0,3,1];
+ order.forEach((v,i)=>t+='<div draggable="true" data-sort="'+i+'">'+b((a.sorted?['ab 1796','1799','1802','1804'][v]:i+1)+' · '+['Napoleon wird durch militärische Siege berühmt.','Er beteiligt sich am Sturz der Regierung.','Er wird Konsul auf Lebenszeit.','Er wird Kaiser der Franzosen.'][v],()=>{if(a.pick==null)a.pick=i;else swapCards(a.pick,i)},a.pick===i?'chosen':'')+'</div>');
+ t+=b('Reihenfolge prüfen',()=>a.sorted=order.every((v,i)=>i===v),'chip');
+ if(a.sorted===false)info('Noch nicht ganz. Welche Rolle hatte Napoleon vor seinem Staatsstreich?');
+ if(!a.sorted)return stop();
+ info('Nur wenige Jahre nachdem die Franzosen ihren König gestürzt hatten, besaß Frankreich wieder einen Monarchen.\n\nWie konnte Napoleon die Menschen davon überzeugen, dass ausgerechnet er Kaiser werden sollte?');
+ break}
+ case 41:
+ if(!picture('crown','Jacques-Louis David · Die Krönung Napoleons, 1806–1807 · Louvre',[
+ [56,62,'Napoleon','Der neue Kaiser steht im Mittelpunkt der Handlung und hält die Krone selbst in den Händen.','Stehende Figur mit erhobenen Armen'],
+ [48,74,'Joséphine','Die neue Kaiserin kniet vor Napoleon und wird von ihm gekrönt.','Kniende Frau in der Mitte'],
+ [68,66,'Papst Pius VII.','Seine Anwesenheit verleiht der Krönung religiöse Bedeutung.','Sitzender Geistlicher rechts in Weiß'],
+ [44.7,55,'Napoleons Mutter','Sie sitzt gut sichtbar auf der Tribüne und beobachtet die Zeremonie.','Frau auf der Tribüne oberhalb der Kaiserin'],
+ [41,83,'Krönungsmantel','Der prächtige Mantel mit Goldverzierungen erinnert an traditionelle Herrscherdarstellungen.','Roter Stoff links unten neben der Kaiserin']]))return stop();
+ title('Der Maler hat geschummelt!');
+ say('Historikerinnen und Historiker wissen heute, dass Napoleons Mutter überhaupt nicht bei der Krönung anwesend war. Trotzdem ließ Napoleon sie auf dem Gemälde darstellen.\n\nAuch die Szene selbst wurde bewusst ausgewählt. Napoleon hatte sich zuvor selbst die Krone aufgesetzt. Auf dem Gemälde sehen wir dagegen, wie er seine Frau krönt.');
+ if(!choose('q','Warum könnte Napoleon seine Mutter auf dem Bild haben darstellen lassen?',['Weil er den Eindruck einer vereinten und unterstützenden Familie vermitteln wollte.','Weil seine Mutter die eigentliche Herrscherin Frankreichs war.','Weil bei einer Kaiserkrönung die Mutter anwesend sein musste.'],0,'Das ist eine plausible Deutung.'))return stop();
+ ok=choose('r','Was können wir aus dem Gemälde besonders gut erfahren?',['Wie jede anwesende Person tatsächlich über Napoleon dachte.','Wie Napoleon von den Menschen wahrgenommen werden wollte.','Wie die Krönung in allen Einzelheiten tatsächlich ablief.'],1,'Ein historisches Gemälde kann uns viel darüber erzählen, wie Menschen ihre Macht darstellen wollten. Deshalb untersuchen Historiker auch, wer ein Bild in Auftrag gegeben hat und welchem Zweck es dienen sollte.');
+ break;
+ case 42:
+ title('Wer profitiert von Napoleon?');say('Öffne die sechs Karten und ordne die Maßnahmen zu.');
+ if(!pairs(['Ein Bürger kann auch ohne adelige Herkunft eine wichtige Karriere im Staat oder Militär machen.','Zeitungen dürfen die Regierung nicht uneingeschränkt kritisieren.','Für Bürger gelten unabhängig von ihrer adeligen oder nichtadeligen Herkunft grundsätzlich dieselben zivilrechtlichen Regeln.','Eine verheiratete Frau ist gesetzlich verpflichtet, ihrem Mann zu gehorchen.','Das Privateigentum der Bürger wird gesetzlich geschützt.','Napoleon macht die Kaiserwürde in seiner Familie erblich.'].map((x,i)=>['Maßnahme '+(i+1),x]),['Verwirklicht Ideen der Revolution','Schränkt Freiheit oder Gleichheit ein'],[0,1,0,1,0,1]))return stop();
+ title('Ein Blick ins Gesetzbuch');say('Aus dem Code civil von 1804, Artikel 213, deutsche Übersetzung');info('„Der Ehemann ist seiner Frau Schutz schuldig, die Ehefrau ihrem Mann Gehorsam.“');
+ ok=choose('q','Welche Aussage beschreibt dieses Gesetz am besten?',['Beide Ehepartner besitzen dieselben Rechte.','Der Mann besitzt innerhalb der Ehe eine übergeordnete Stellung.','Frauen dürfen selbst entscheiden, ob sie den Gesetzen folgen.'],1,'Napoleon beseitigte einige Unterschiede zwischen den gesellschaftlichen Gruppen. Gleichzeitig festigte sein Gesetzbuch die rechtliche Unterordnung verheirateter Frauen.\n\nOb Napoleon mehr Freiheit brachte, hing also auch davon ab, wen man fragte.');
+ break;
+ case 43:{
+ const stages=[
+ ['Der Vormarsch','Juni 1812. Die Armee hat die russische Grenze überschritten. Die russischen Truppen ziehen sich zurück. Napoleon möchte sie möglichst schnell einholen.\n\nDie Versorgungstruppen können mit dem hohen Marschtempo jedoch kaum mithalten.',[
+ ['Mit höchstmöglicher Geschwindigkeit weiterziehen.',20,20,15,'Du kommst schnell voran, aber Menschen und Pferde erschöpfen sich. Der Nachschub bleibt zurück.'],
+ ['Langsamer marschieren und auf den Nachschub warten.',15,5,5,'Die Armee schont ihre Kräfte. Die russischen Truppen gewinnen Zeit.'],
+ ['Die Armee aufteilen, um in mehreren Gebieten Nahrung zu suchen.',5,10,10,'Du findest mehr Nahrung. Die verstreuten Gruppen sind schwerer zu schützen.']]],
+ ['Eine brennende Stadt','September 1812. Nach schweren Kämpfen erreicht die Armee Moskau. Doch große Teile der Bevölkerung sind geflohen. In der Stadt brechen verheerende Brände aus.\n\nNapoleon hatte gehofft, dass der russische Zar nun über Frieden verhandeln würde. Eine entsprechende Nachricht bleibt jedoch aus.',[
+ ['In Moskau bleiben und auf ein Friedensangebot warten.',30,15,15,'Du hältst die Möglichkeit für Verhandlungen offen. Der Rückweg beginnt spät.'],
+ ['Sofort den Rückzug vorbereiten.',10,5,5,'Du verzichtest auf weitere Verhandlungen vor Ort. Die Armee bricht früh auf.'],
+ ['Zunächst einige Tage nach Nahrung und Unterkünften suchen.',5,10,10,'Du sicherst Lebensmittel, verlierst aber einige Tage.']]],
+ ['Was nehmen wir mit?','Auf dem Rückweg sterben immer mehr Pferde. Die Armee kann nicht mehr alle Wagen transportieren.\n\nGleichzeitig gibt es zahlreiche verwundete und erschöpfte Soldaten. Du musst entscheiden, wie die verbliebenen Transportwagen genutzt werden.',[
+ ['Möglichst viele Lebensmittel mitnehmen.',5,20,0,'Die Vorräte reichen länger. Manche Verletzte können nicht mehr mitkommen.'],
+ ['Möglichst viele Verwundete transportieren.',20,5,0,'Verwundete bekommen Hilfe. Es bleibt weniger Platz für Nahrung.'],
+ ['Einen Teil der militärischen Ausrüstung zurücklassen, um Platz für beides zu schaffen.',10,10,0,'Du kannst beides transportieren. Die Armee kann sich schlechter verteidigen.']]],
+ ['Die Kälte','Die Temperaturen sinken. Viele Soldaten besitzen keine ausreichende Winterkleidung. Die Straßen werden immer schlechter und die vorhandenen Lebensmittel reichen kaum aus.',[
+ ['Ohne längere Pausen weitermarschieren.',5,20,15,'Du sparst Zeit, aber erschöpfte Menschen und Pferde können kaum Schritt halten.'],
+ ['Regelmäßig anhalten und Unterkünfte suchen.',20,5,10,'Schutz vor der Kälte hilft den Kranken. Der längere Weg kostet Vorräte.'],
+ ['Die Armee in kleinere Gruppen aufteilen.',10,10,20,'Kleine Gruppen finden leichter Unterkunft, können aber Wagen und Pferde schlechter gemeinsam nutzen.']]]];
+ let actions=a.moves??=[],values=[100,100,100],names=['Vorräte','Gesundheit der Soldaten','Transportfähigkeit'],log=[];
+ actions.forEach((v,i)=>{
+   let row=stages[i][2][v],cold=i===3?[15,0,5][actions[1]]:0;
+   let losses=values.map((z,j)=>Math.min(z,row[j+1]+(j===1?cold+(i===3&&values[0]<40?5:0):0)));
+   values=values.map((z,j)=>z-losses[j]);
+   log.push('<details '+(i===actions.length-1?'open':'')+'><summary>'+row[0]+'</summary>'+p(row[4]+(cold?' Der verzögerte Aufbruch kostet zusätzlich '+cold+' Gesundheitspunkte.':'')+(i===3&&values[0]+losses[0]<40?' Knappe Vorräte kosten weitere 5 Gesundheitspunkte.':''))+p(losses.map((l,j)=>names[j]+' −'+l).join(' · '))+'</details>')
+ });
+ t+='<small>Route · schematisch</small><svg viewBox="0 0 400 103" width="100%" role="img" aria-label="Von der Memel über Smolensk nach Moskau und zurück"><rect width="400" height="103" rx="14" fill="#f3ecd9"/><path d="M56 52 Q165 18 219 41 T350 33 M350 39 Q247 92 56 60" fill="none" stroke="#997e5a" stroke-dasharray="5 4"/><g font-size="14"><text x="12" y="40">Memel</text><text x="139" y="23">Smolensk</text><text x="305" y="23">Moskau</text><text x="142" y="92">← Rückweg</text></g><circle fill="#922e21" r="7" cx="'+[56,350,291,176,56][actions.length]+'" cy="'+[52,33,58,68,60][actions.length]+'"/></svg>';
+ values.forEach((v,i)=>t+='<label>'+names[i]+' · '+v+' / 100<progress value="'+v+'" max="100"></progress></label>');
+ say('Vereinfachte Spielwerte, keine historischen Messdaten.');
+ t+=log.join('')+(actions.length?b('Neu spielen',()=>{a.moves=[];delete a.q},'chip'):'');
+ if(actions.length<4){
+  let [label,text,rows]=stages[actions.length]; title(label);say(text);
+  rows.forEach(([x],i)=>t+=b(x,()=>actions.push(i)));return stop()
+ }
+ title('Was geschah tatsächlich?');
+ say('Napoleon blieb ungefähr fünf Wochen in Moskau und hoffte vergeblich auf Friedensverhandlungen. Erst am 19. Oktober 1812 begann der Rückzug.\n\nEin Großteil seiner Armee kehrte nicht zurück. Hunger, Krankheiten, Erschöpfung, Kämpfe und schließlich die extreme Kälte führten zu verheerenden Verlusten.\n\nBereits vor dem Einbruch des Winters hatte Napoleon viele Soldaten verloren.');
+ ok=choose('q','Warum scheiterte Napoleons Russlandfeldzug?',['Ausschließlich wegen der niedrigen Temperaturen.','Weil seine Armee von Beginn an zu klein war.','Weil mehrere Probleme wie Versorgungsmangel, Entfernungen, Kämpfe und Kälte zusammenwirkten.'],2,'Mehrere Ursachen verstärkten sich gegenseitig.');break}
+ case 44:
+ title('Vier Menschen, vier Perspektiven');say('Die Aussagen sind erfundene, historisch begründete Perspektiven. Ordne jeder Person das Thema zu, das ihre Bewertung Napoleons besonders beeinflusst.');
+ if(!pairs([['Ein französischer Offizier','Mein Vater war ein einfacher Handwerker. Früher hätte jemand wie ich kaum die Möglichkeit gehabt, eine hohe militärische Stellung zu erreichen. Unter Napoleon konnte ich Karriere machen.'],['Eine verheiratete Französin','Die Revolution versprach uns Gleichheit. Doch nach dem neuen Gesetz muss ich meinem Mann gehorchen. Wieso sollte ich weniger selbst entscheiden dürfen als er?'],['Ein französischer Zeitungsredakteur','Ich würde gerne darüber schreiben, was die Regierung falsch macht. Doch ich fürchte, dass meine Zeitung dann geschlossen wird.'],['Ein Soldat aus Baden','Ich musste mit Napoleons Armee nach Russland ziehen. Viele meiner Freunde sind dort gestorben. Was hat dieser Krieg meiner Familie gebracht?']],['Pressefreiheit','Krieg und militärische Verpflichtungen','Berufliche Aufstiegsmöglichkeiten','Gleichberechtigung'],[2,3,0,1]))return stop();
+ title('Dein Urteil');say('Wo stehst du? Es gibt keine vorgegebene richtige Position.');
+ t+='<div class="ends"><strong>Held</strong><strong>Diktator</strong></div><input id="verdict" aria-label="Dein Urteil von Held bis Diktator" type="range" min="0" max="100" value="'+(a.position??50)+'">';
+ ok=multi('Wähle die zwei Argumente, die dein Urteil am stärksten beeinflussen.',['Napoleon schuf ein einheitliches Gesetzbuch.','Er ermöglichte gesellschaftlichen Aufstieg.','Er schränkte die Pressefreiheit ein.','Er machte sich selbst zum Kaiser.','Seine Kriege kosteten zahlreiche Menschenleben.','Frauen waren rechtlich weiterhin benachteiligt.'],null,2);break;
+ case 50:
+ t+='<figcaption>Karte · ziegelbrenner, Deutscher Bund.svg, Wikimedia Commons, als WebP · CC BY-SA 3.0 · creativecommons.org/licenses/by-sa/3.0/</figcaption>';
+ if(!picture('map','Der Deutsche Bund · 1815–1866',[
+ [21,64,'Großherzogtum Baden','Hier lagen unter anderem Mannheim, Heidelberg und Karlsruhe. Karlsruhe war die Residenzstadt des Großherzogs.','Schmaler Streifen östlich des Oberrheins'],
+ [41,61,'Königreich Bayern','Zum Königreich Bayern gehörte damals auch die Pfalz auf der linken Rheinseite.','Hellgrünes Gebiet um München'],
+ [57,29,'Königreich Preußen','Preußen bestand aus mehreren getrennten Gebieten. Nur Teile des Königreichs gehörten zum Bund.','Blaues Gebiet um Berlin'],
+ [63,73,'Österreichische Gebiete im Deutschen Bund','Auch Österreich gehörte nur mit einem Teil seiner Gebiete zum Bund.','Gebiet um Wien'],
+ [26.3,46.8,'Freie Stadt Frankfurt','Hier trafen sich die Gesandten der Mitgliedstaaten in der Bundesversammlung.','Kleine rote Stadt am Main, nördlich von Baden']]))return stop();
+ ok=multi('Du möchtest als Händler Waren von einem deutschen Staat in einen anderen transportieren. Welche Schwierigkeiten könnten dir im Jahr 1820 begegnen?',['Unterschiedliche Währungen.','Zölle an Staatsgrenzen.','Unterschiedliche Maße und Gewichte.','Die Verpflichtung, in jedem Staat eine völlig andere Sprache zu sprechen.','Unterschiedliche Gesetze.'],[0,1,2,4]);
+ if(ok)info('Viele Menschen wünschten sich einen gemeinsamen deutschen Staat. Manche erhofften sich davon wirtschaftliche Vorteile, andere fühlten sich durch eine gemeinsame Sprache und Kultur miteinander verbunden.\n\nGleichzeitig wollten viele Bürger mehr politische Rechte.');break;
+ case 51:{
+ title('Du bist der Zensor');say('Du bist ein staatlicher Zensor. Streiche alle Artikel, die aus Sicht einer Regierung gefährlich sein könnten, die politische Mitbestimmung, nationale Einigung und Kritik an ihrer Herrschaft verhindern möchte.');
+ say('Tippen zum Schwärzen oder Wiederherstellen.');
+ t+='<section class="gazette"><h2>Mannheimer Morgenblatt</h2><small>Ausgabe vom 14. Mai 1820 · fiktive Zeitung</small>';
+ let cuts=a.cuts??=[];
+ [['Ein neuer Markt für Mannheim','Am kommenden Samstag findet auf dem Marktplatz ein großer Wochenmarkt statt. Händler aus der gesamten Umgebung werden ihre Waren anbieten.'],['Wer darf über uns bestimmen?','Warum sollen Fürsten allein über unser Leben entscheiden? Wir fordern eine gewählte Volksvertretung, die an der Gesetzgebung beteiligt wird.'],['Das Wetter der kommenden Tage','Nach mehreren Regentagen hoffen die Landwirte auf wärmeres und trockeneres Wetter.'],['Deutschland muss sich vereinigen!','Die vielen Grenzen zwischen unseren Staaten behindern den Handel. Wir fordern einen gemeinsamen deutschen Nationalstaat.'],['Schluss mit der Zensur!','Jeder Mensch sollte seine Meinung frei äußern dürfen. Auch die Entscheidungen unserer Regierung müssen öffentlich kritisiert werden können.'],['Eine neue Brücke wird geplant','Die Stadtverwaltung berät über die Verbesserung der Verkehrswege.']].forEach(([name,body],i)=>t+=b('<strong>'+name+'</strong><br>'+body,()=>{cuts[i]=!cuts[i];a.checked=false},cuts[i]?'blackout':''));
+ t+='</section>'+b('Zeitung prüfen',()=>a.checked=true,'chip');
+ if(!a.checked)return stop();
+ if(![0,1,2,3,4,5].every(i=>!!cuts[i]===[1,3,4].includes(i))){info('Welche drei Artikel enthalten politische Forderungen?');return stop()}
+ title('Perspektivwechsel');say('Stell dir vor, du bist jetzt kein Zensor mehr, sondern ein Bürger, der sich darüber informieren möchte, was in seinem Land passiert.');
+ if(!choose('q','Welche Folgen könnte die Zensur für dich haben?',['Du erfährst weniger darüber, welche Kritik es an der Regierung gibt.','Du kannst dir automatisch eine bessere politische Meinung bilden.','Die Regierung muss ihre Entscheidungen ausführlicher begründen.'],0,'Ein Teil der öffentlichen Debatte bleibt dir verborgen.'))return stop();
+ ok=choose('r','Warum kann Zensur für eine Regierung nützlich sein?',['Sie verhindert, dass die Bevölkerung überhaupt lesen lernt.','Sie erschwert es Kritikern, ihre Ideen zu verbreiten und Unterstützer zu finden.','Sie sorgt dafür, dass alle Menschen der Regierung freiwillig zustimmen.'],1,'Die Regierung kann Kritik unterdrücken, ohne die Kritiker zu überzeugen.');break}
+ case 52:
+ if(!picture('5','Der Zug zum Hambacher Schloss · 1832',[
+ [38,59,'Schwarz-rot-goldene Fahne','Diese Farben wurden zum Symbol der deutschen Freiheits- und Einheitsbewegung.','Große dreifarbige Fahne über der vorderen Gruppe'],
+ [48,15,'Das Schloss','Das Hambacher Schloss war das Ziel des gemeinsamen Festzuges.','Ruine auf der Anhöhe'],
+ [72,82,'Frauen im Festzug','Frauen beteiligten sich an politischen Veranstaltungen, obwohl sie kaum politische Rechte besaßen.','Personengruppe in langen Kleidern rechts im Vordergrund'],
+ [84,58,'Die große Menschenmenge','Die Veranstalter wollten zeigen, dass ihre Forderungen von vielen Menschen unterstützt wurden.','Dicht gedrängte Menschen am rechten Hang'],
+ [15,39,'Weitere Fahnen und Symbole','Die Freiheitsbewegung war auch mit politischen Bewegungen anderer europäischer Länder verbunden.','Kleine Fahnen links am Hang']]))return stop();
+ if(!multi('Wähle drei Protestschilder, die zu den zentralen Forderungen des Hambacher Festes passen.',['Wir wollen unsere Meinung frei äußern!','Alle Zeitungen müssen von der Regierung kontrolliert werden!','Ein gemeinsamer Staat für Deutschland!','Gebt den Fürsten noch mehr Macht!','Mehr politische Mitbestimmung!','Jeder deutsche Staat soll sich vollständig von den anderen abschotten!'],[0,2,4],3))return stop();
+ title('Ein gefährliches Fest?');ok=choose('q','Warum betrachteten viele Herrscher eine solche Veranstaltung als Bedrohung?',['Weil sich dort zu viele Menschen mit historischen Gebäuden beschäftigten.','Weil Menschen sich zusammenschlossen und gemeinsam politische Veränderungen forderten.','Weil das Fest außerhalb einer Hauptstadt stattfand.'],1,'Die Herrscher reagierten mit weiteren Verboten und verstärkter Überwachung. Doch die Forderungen nach Freiheit und Einheit verschwanden nicht.\n\n16 Jahre später sollte es schließlich zur Revolution kommen.');break;
+ case 53:
+ info('Erfundene Geschichte vor historischem Hintergrund');
+ if(!choose('start','Gehst du mit?',['Ich gehe mit meinem Freund zum Schlossplatz.','Ich bleibe in der Druckerei und helfe dabei, Flugblätter zu drucken.','Ich bleibe bei meiner Familie.'],null,['Auf dem Platz herrscht zunächst eine erwartungsvolle Stimmung. Einige Menschen jubeln dem König zu. Gleichzeitig stehen bewaffnete Soldaten bereit.','Dein Meister zeigt dir einen Text, in dem eine Verfassung und die Abschaffung der Zensur gefordert werden. Er bittet dich, weitere Exemplare anzufertigen.','Von deinem Fenster aus beobachtest du, wie immer mehr Menschen durch die Straßen ziehen. Deine Eltern erinnern dich daran, dass ein einzelner Zwischenfall die Situation verändern könnte.']))return stop();
+ title('Plötzlich fallen Schüsse');say('Am Nachmittag sollen Soldaten den Schlossplatz räumen. In dem Gedränge fallen zwei Schüsse.\n\nViele Menschen glauben, dass das Militär absichtlich auf sie geschossen hat. Panik und Wut breiten sich aus.\n\nIn den Straßen beginnen Menschen, Barrikaden aus Wagen, Möbeln und Pflastersteinen zu errichten.');
+ if(!choose('action','Was tust du?',['Beim Bau einer Barrikade helfen','Verwundeten helfen','Nachrichten und Flugblätter verbreiten',a.start===2?'Bei meiner Familie bleiben':'Nach Hause zurückkehren'],null,['Du unterstützt die Revolutionäre unmittelbar, bringst dich aber in große Gefahr.','Du hilfst Menschen, die bei den Kämpfen verletzt wurden. Auch dabei gehst du ein Risiko ein.','Du informierst andere über die Ereignisse. Allerdings weißt du noch nicht, welche Gerüchte stimmen.','Du bringst dich in Sicherheit und erfährst zunächst nur durch andere, was geschieht.']))return stop();
+ title('Wem glaubst du?');say('Drei fiktive Nachrichten');
+ info('A · Ein Demonstrant\nDer König hat den Soldaten befohlen, auf uns zu schießen! Mein Nachbar hat es mir erzählt.');
+ info('B · Eine Augenzeugin\nIch stand am Rand des Platzes. Ich hörte zwei Schüsse und sah, wie Menschen wegliefen. Wer geschossen hat und warum, konnte ich nicht erkennen.');
+ info('C · Ein königlicher Beamter\nUnsere Soldaten tragen keine Schuld. Alle Vorwürfe gegen die Regierung sind falsch.');
+ if(!choose('q','Welche Nachricht ist am besten geeignet, um zunächst festzustellen, was auf dem Platz beobachtet werden konnte?',['Nachricht A','Nachricht B','Nachricht C'],1,'Die Augenzeugin unterscheidet zwischen dem, was sie selbst beobachtet hat, und dem, was sie nicht weiß.\n\nDie anderen beiden Aussagen enthalten Behauptungen, für die sie keine überprüfbaren Belege nennen.'))return stop();
+ title('Historische Auflösung');say('In Berlin kam es zu stundenlangen Straßenkämpfen zwischen Soldaten und Revolutionären. Hunderte Menschen starben.\n\nDer König ließ schließlich die Truppen zurückziehen und machte politische Zugeständnisse.\n\nIn vielen deutschen Staaten mussten die Herrscher im Frühjahr 1848 auf die Forderungen der Bevölkerung reagieren.\n\nNun sollte ein gewähltes Parlament eine gemeinsame Verfassung für Deutschland erarbeiten.');break;
+ case 54:{
+ let laws=[
+ ['Wer soll das Land regieren?',['Ein Kaiser, der seine Stellung an seine Kinder vererbt und durch eine Verfassung begrenzt wird.','Ein Staatsoberhaupt, das regelmäßig gewählt wird.','Ein König, der ohne Zustimmung eines Parlaments regieren kann.'],'Erblicher Kaiser mit begrenzter Macht',['Ähnliche Machtverteilung.','Mehr Mitbestimmung durch regelmäßige Wahl.','Weniger Kontrolle der Regierung durch das Parlament.']],
+ ['Wer darf das Parlament wählen?',['Nur wohlhabende Männer.','Grundsätzlich alle Männer ab 25 Jahren.','Alle erwachsenen Männer und Frauen.'],'Grundsätzlich Männer ab 25 Jahren, mit bestimmten Ausschlüssen',['Weniger Menschen dürfen wählen.','Ähnlicher Wählerkreis.','Mehr Menschen dürfen wählen, auch Frauen.']],
+ ['Wer beschließt die Gesetze?',['Das Staatsoberhaupt allein.','Ein Parlament mit einer gewählten Volksvertretung und einer Vertretung der Einzelstaaten.','Die Bevölkerung stimmt über jedes Gesetz direkt ab.'],'Parlament mit Volkshaus und Staatenhaus unter Beteiligung der Reichsgewalt',['Keine parlamentarische Mitbestimmung.','Ähnliche parlamentarische Beteiligung.','Mehr direkte Beteiligung der Stimmberechtigten.']],
+ ['Darf die Regierung Zeitungen kontrollieren?',['Ja, jeder Artikel muss vor der Veröffentlichung genehmigt werden.','Nein, eine staatliche Vorzensur soll verboten sein.','Nur Kritik an der Regierung muss vorher genehmigt werden.'],'Verbot der Vorzensur',['Weniger Pressefreiheit.','Gleicher Schutz vor Vorzensur.','Weniger Freiheit für politische Kritik.']]];
+ const rights=['Meinungsfreiheit','Religionsfreiheit','Versammlungsfreiheit','Gleichheit vor dem Gesetz','Schutz der Wohnung','Schutz des Briefgeheimnisses'];
+ let draft=a.draft??=[];
+ t+='<section class="charter"><small>Frankfurt am Main · Verfassungsentwurf</small>';
+ laws.forEach(([label,opts],i)=>{
+  if(i>draft.length)return;
+  title('Artikel '+(i+1)+' · '+label);
+  if(draft[i]!=null)t+=p(opts[draft[i]])+b('Ändern',()=>{draft.splice(i);a.seal=false;delete a.q},'chip');
+  else opts.forEach((v,j)=>t+=b(v,()=>draft.push(j)))
+ });
+ if(draft.length===4){
+  title('Artikel 5 · Welche Grundrechte soll es geben?');
+  if(!a.seal){multi('Mehrfachauswahl',rights);t+=b('Verfassung beschließen',()=>a.seal=true,'primary')}
+  else t+=p(a.list.map(i=>rights[i]).join(', ')||'Keine der genannten Garantien')+b('Grundrechte ändern',()=>{a.seal=false;delete a.q},'chip')
+ }
+ t+='</section>';if(!a.seal)return stop();
+ title('Deine Verfassung steht!');say('Vergleiche deine Verfassung mit der Paulskirchenverfassung 1849 und dem zugehörigen Wahlgesetz.');
+ laws.forEach(([label,opts,history,feedback],i)=>{
+  title(label);say('Deine Wahl · '+opts[draft[i]]);info('1849 · '+history+'\n'+feedback[draft[i]])
+ });
+ title('Grundrechte');say('Deine Wahl · '+(a.list.map(i=>rights[i]).join(', ')||'Keine der genannten Garantien'));
+ info('1849 · Alle sechs genannten Grundrechte wurden vorgesehen. '+(a.list.length===6?'Dein Entwurf schützt dieselben sechs Rechte.':'In deinem Entwurf fehlen Garantien für '+rights.filter((_,i)=>!a.list.includes(i)).join(', ')+'.'));
+ title('Eine Nachricht aus Berlin');
+ say('Die Nationalversammlung hat ihre Verfassung fertiggestellt. Sie bietet dem preußischen König Friedrich Wilhelm IV. die deutsche Kaiserkrone an.\n\nDoch der König lehnt ab.\n\nEr will seine Herrschaft nicht von einem gewählten Parlament abhängig machen. Auch andere mächtige Herrscher unterstützen die Verfassung nicht.\n\nDie Nationalversammlung besitzt keine ausreichenden eigenen militärischen Machtmittel, um ihre Entscheidungen durchzusetzen.\n\nWas passiert nun mit eurer Verfassung?');
+ if(!choose('q','Warum konnte die Nationalversammlung ihre Verfassung nicht durchsetzen?',['Weil die Abgeordneten keine gemeinsame Verfassung erarbeiten konnten.','Weil wichtige Herrscher sie ablehnten und dem Parlament die Macht fehlte, sie durchzusetzen.','Weil die gesamte Bevölkerung gegen politische Mitbestimmung war.'],1,'Die Verfassung war beschlossen, aber ihre Durchsetzung scheiterte.'))return stop();
+ title('Was blieb von der Revolution?');say('1849 wird die Revolution schließlich militärisch niedergeschlagen. Auch in Baden kämpfen Revolutionäre bis zum Sommer weiter. In Rastatt endet einer der letzten großen Widerstände.\n\nDie Revolution hatte ihre wichtigsten unmittelbaren Ziele verfehlt.\n\nTrotzdem waren ihre Ideen nicht verschwunden. Viele der damals geforderten Grundrechte finden sich auch heute im deutschen Grundgesetz wieder.');
+ break}
+ }
+ return [t,ok]
+}
+function swapCards(i,j){
+ [a.order[i],a.order[j]]=[a.order[j],a.order[i]];
+ delete a.pick;delete a.sorted
+}
+root.addEventListener('dragstart',e=>{
+ let item=e.target.closest('[data-sort]');
+ if(item)e.dataTransfer.setData('text/plain',item.dataset.sort)
+});
+root.addEventListener('dragover',e=>{if(e.target.closest('[data-sort]'))e.preventDefault()});
+root.addEventListener('drop',e=>{
+ let target=e.target.closest('[data-sort]'),v=e.dataTransfer.getData('text/plain');
+ if(target&&/^[0-3]$/.test(v)){e.preventDefault();swapCards(+v,+target.dataset.sort);draw()}
+});
+root.addEventListener('input',e=>{if(e.target.id==='verdict'){a.position=Number(e.target.value);save()}});
+
+
 const images = worlds.map((_, i) => {
   let img = new Image();
   img.src = "./assets/" + i + ".webp";
